@@ -67,7 +67,7 @@ jobs:
           - os: macos-latest
             configure: cmake -S sp2 -B build-sp2 -DCMAKE_BUILD_TYPE=Release -DSP2_HEADLESS=ON
           - os: windows-latest
-            configure: cmake -S sp2 -B build-sp2 -G "Visual Studio 17 2022" -A x64 -T ClangCL -DSP2_HEADLESS=ON
+            configure: cmake -S sp2 -B build-sp2 -A x64 -T ClangCL -DSP2_HEADLESS=ON
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5

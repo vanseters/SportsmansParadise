@@ -26,7 +26,7 @@ image**, and the game reads its data from the same image at run time.
 * The *Sportsman's Paradise* CD as an image, e.g. `SportsmansParadise.iso` (a plain ISO is enough;
   the disc has no audio tracks).
 * CMake 3.20 or later and Clang:
-  * **Windows:** Visual Studio 2022 (or the Build Tools) with *C++ Clang tools for Windows*.
+  * **Windows:** Visual Studio 2022 or later (or the Build Tools) with *C++ Clang tools for Windows*.
   * **macOS:** Xcode command line tools (`xcode-select --install`) and CMake (`brew install cmake`).
 * Internet access during the first build (SDL2 is downloaded unless it is already installed).
 
@@ -37,7 +37,7 @@ main [README](../README.md#sportsmans-paradise-2). It builds `SportsmansParadise
 next to the collection's program, whose title menu starts it.
 
 As a separate app: `cmake -S sp2 -B build-sp2 -DSP2_DISC=/path/to/SportsmansParadise.iso && cmake --build build-sp2`
-(on Windows add `-G "Visual Studio 17 2022" -A x64 -T ClangCL`). This makes `Sportsman's Paradise 2.app` on a Mac.
+(on Windows add `-A x64 -T ClangCL`). This makes `Sportsman's Paradise 2.app` on a Mac.
 At configure time the `sp2prep` tool extracts `Source/` and `Source/AppHeaders/` from the image into
 `build-sp2/sp2src`, applies `patches/`, and generates the string table. A folder holding the CD's files works in
 place of the image.

@@ -61,7 +61,7 @@ folder (download it with the green **Code** button):
 It builds the game and adds it to `/Applications/Sportsman's Paradise.app` (pass the app's path as a second argument
 if it is somewhere else).
 
-**Windows:** install Visual Studio 2022 or its Build Tools, with *Desktop development with C++* and *C++ Clang tools
+**Windows:** install Visual Studio (2022 or later) or its Build Tools, with *Desktop development with C++* and *C++ Clang tools
 for Windows*, and CMake. Then, in this folder:
 
 ```bat
@@ -75,7 +75,7 @@ Sportsman's Paradise 2 can also be built on its own as a separate app: see [sp2/
 
 ## Build the collection
 
-You need CMake 3.20+ and a C++17 compiler (Xcode command line tools on a Mac, Visual Studio 2022 on Windows). SDL2 and
+You need CMake 3.20+ and a C++17 compiler (Xcode command line tools on a Mac, Visual Studio 2022 or later on Windows). SDL2 and
 FreeType are downloaded and built automatically.
 
 ```sh
