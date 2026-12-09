@@ -1,0 +1,11 @@
+--- a/SScaledSprite.h
++++ b/SScaledSprite.h
+@@ -9,7 +9,7 @@
+ #pragma once
+ #endif // _MSC_VER >= 1000
+ 
+-#include "ssprite.h"
++#include "SSprite.h"
+ 
+ class SScaledSprite : public SSprite  
+ {

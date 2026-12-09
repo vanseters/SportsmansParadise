@@ -1,0 +1,11 @@
+--- a/SModel.h
++++ b/SModel.h
+@@ -25,7 +25,7 @@
+ // and the other Animation access members, the rest of the app can us this
+ // class to store all visual animations.
+ 
+-#include "SResource.h"
++#include "sresource.h"
+ 
+ class SModelFrame : public CObject
+ {

@@ -1,0 +1,11 @@
+--- a/sdib.h
++++ b/sdib.h
+@@ -18,7 +18,7 @@
+ class SDXSurface;
+ class SResourceVisitor;
+ 
+-#include "SResource.h"
++#include "sresource.h"
+ 
+ class SDIB : public SResource
+ {

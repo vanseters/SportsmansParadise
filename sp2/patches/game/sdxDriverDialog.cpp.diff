@@ -1,0 +1,15 @@
+--- a/sdxDriverDialog.cpp
++++ b/sdxDriverDialog.cpp
+@@ -1,9 +1,9 @@
+ // sdxDriverDialog.cpp : implementation file
+ //
+ 
+-#include "stdafx.h"
+-#include "sdxDriverDialog.h"
+-#include "sgraphics.h"
++#include "StdAfx.h"
++#include "SDXDriverDialog.h"
++#include "SGraphics.h"
+ 
+ #ifdef _DEBUG
+ #define new DEBUG_NEW

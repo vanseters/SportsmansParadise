@@ -1,0 +1,11 @@
+--- a/SWindow.h
++++ b/SWindow.h
+@@ -64,7 +64,7 @@
+ 	SWindow *GetCapture() { return m_pCaptureWindow; }
+ 	void ReleaseCapture() { m_pCaptureWindow = NULL; }
+ 	void GetWindowRect( CRect& r ) { r = m_Rect; }
+-	virtual void SetWindowRect( CRect& r );
++	virtual void SetWindowRect( const CRect& r );
+ 	virtual void Serialize( CArchive& ar );
+ 	virtual void GetWindowText( CString& rString ) { rString = m_Text; }
+ 	virtual void SetWindowText( LPCTSTR lpszString ) { m_Text = lpszString; }

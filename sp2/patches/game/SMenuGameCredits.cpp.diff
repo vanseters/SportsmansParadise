@@ -1,0 +1,13 @@
+--- a/SMenuGameCredits.cpp
++++ b/SMenuGameCredits.cpp
+@@ -9,8 +9,8 @@
+ //
+ //////////////////////////////////////////////////////////////////////
+ 
+-#include "stdafx.h"
+-#include "SDIB.h"
++#include "StdAfx.h"
++#include "sdib.h"
+ #include "SGraphics.h"
+ #include "SSoundObj.h"
+ #include "SInterface.h"

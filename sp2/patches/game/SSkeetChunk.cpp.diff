@@ -1,0 +1,13 @@
+--- a/SSkeetChunk.cpp
++++ b/SSkeetChunk.cpp
+@@ -2,8 +2,8 @@
+ //
+ //////////////////////////////////////////////////////////////////////
+ 
+-#include "stdafx.h"
+-#include "th2.h"
++#include "StdAfx.h"
++#include "TH2.h"
+ 
+ #include "SSkeetChunk.h"
+ #include "SPlayer.h"

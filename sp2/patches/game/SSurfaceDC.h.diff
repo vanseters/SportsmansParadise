@@ -1,0 +1,17 @@
+--- a/SSurfaceDC.h
++++ b/SSurfaceDC.h
+@@ -25,11 +25,11 @@
+ 	virtual void FrameRect( CRect* r, CBrush *b );
+ 	virtual void Rectangle( CRect* r, CBrush *b = NULL );
+ 	virtual void InvertRect( CRect* r );
+-	virtual void TextOut( int x, int y, CString& str, int len );
+-	virtual void DrawText(CString& str, CRect& rect, UINT uiFormat);
++	virtual void TextOut( int x, int y, const CString& str, int len );
++	virtual void DrawText(const CString& str, const CRect& rect, UINT uiFormat);
+ 	virtual BOOL Create(int iWidth, int iHeight);
+ 	SDC* CreateDC(int x, int y);
+-	virtual BOOL GetTextExtent( CString& str, CSize& sz );
++	virtual BOOL GetTextExtent( const CString& str, CSize& sz );
+ 	virtual BOOL Draw(CRect* pDestRect, SResource* pResource,
+ 		CRect* pSrcRect = NULL, DWORD dwFlags = 0);
+ 	virtual BOOL Blt(CRect* pDestRect, SResource* pResource, SDC* pSrcSurfaceDC,

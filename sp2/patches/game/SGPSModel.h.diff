@@ -1,0 +1,11 @@
+--- a/SGPSModel.h
++++ b/SGPSModel.h
+@@ -8,7 +8,7 @@
+ 
+ //****************************************************************************
+ 
+-#include "SSound.h"
++#include "ssound.h"
+ #include "SSMObject.h"
+ #include "SSurfaceDC.h"
+ #include "SWeaponDefs.h"

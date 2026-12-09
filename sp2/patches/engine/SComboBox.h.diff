@@ -1,0 +1,11 @@
+--- a/SComboBox.h
++++ b/SComboBox.h
+@@ -44,7 +44,7 @@
+ 	virtual void SetWindowText( LPCTSTR lpszString );
+ 	virtual void Serialize( CArchive& ar );
+ 
+-	virtual void SetWindowRect( CRect& r );
++	virtual void SetWindowRect( const CRect& r );
+ 
+ 	virtual void OnKeyDown( UINT nChar, UINT nRepCnt, UINT nFlags );
+ 	virtual void OnChar( UINT nChar, UINT nRepCnt, UINT nFlags );

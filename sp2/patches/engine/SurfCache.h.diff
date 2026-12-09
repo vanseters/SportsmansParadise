@@ -1,0 +1,11 @@
+--- a/SurfCache.h
++++ b/SurfCache.h
+@@ -14,7 +14,7 @@
+ class terrain_quad; // to avoid circular search through headers
+ class decal;        // to avoid circular search through headers
+ 
+-#include "textureman.h"
++#include "TextureMan.h"
+ 
+ #define MAX_CACHED_SURFACES  80 // max affected quad textures stored at a time
+                                 // total size = MAX_CACHED_SURFACES * ~88kB (mipped 256^2 texture)

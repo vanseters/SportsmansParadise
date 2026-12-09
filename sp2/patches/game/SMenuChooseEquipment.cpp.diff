@@ -1,0 +1,22 @@
+--- a/SMenuChooseEquipment.cpp
++++ b/SMenuChooseEquipment.cpp
+@@ -5,8 +5,8 @@
+ //=============================
+ 
+ 
+-#include "stdafx.h"
+-#include "th2.h"
++#include "StdAfx.h"
++#include "TH2.h"
+ 
+ #include "SGraphics.h"
+ #include "MainFrm.h"
+@@ -20,7 +20,7 @@
+ #include "SDialog.h"
+ #include "SButton.h"
+ #include "STextCtrl.h"
+-#include "SmultiImage.h"
++#include "SMultiImage.h"
+ #include "SButtonText.h"
+ #include "SHunterInfo.h"
+ #include "ConfigData.h"

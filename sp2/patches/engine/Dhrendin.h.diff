@@ -1,0 +1,11 @@
+--- a/Dhrendin.h
++++ b/Dhrendin.h
+@@ -1,7 +1,7 @@
+ //---- DEER HUNTER SERIES - internal renderer structs
+ //---- (c) 1998 SCS software
+ 
+-#include "dhrend.h"
++#include "Dhrend.h"
+ 
+ #define MAXPLANEEDGES     4
+ #define MAXSURFACES       40000

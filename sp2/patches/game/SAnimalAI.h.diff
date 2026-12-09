@@ -1,0 +1,11 @@
+--- a/SAnimalAI.h
++++ b/SAnimalAI.h
+@@ -19,7 +19,7 @@
+ #pragma once
+ #endif // _MSC_VER > 1000
+ 
+-#include "SVector.h"
++#include "svector.h"
+ 
+ class SActor;
+ class SAnimal;

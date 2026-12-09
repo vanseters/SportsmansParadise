@@ -1,0 +1,11 @@
+--- a/SItem.h
++++ b/SItem.h
+@@ -8,7 +8,7 @@
+ 
+ //****************************************************************************
+ 
+-#include "SSound.h"
++#include "ssound.h"
+ #include "SSMObject.h"
+ #include "SItemDefs.h"
+ #include "SViewModel.h"

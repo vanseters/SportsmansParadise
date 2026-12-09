@@ -1,0 +1,11 @@
+--- a/SMenuChooseLocation.h
++++ b/SMenuChooseLocation.h
+@@ -16,7 +16,7 @@
+ // map_type are defined in SHunterInfo.h
+ struct _MapName_Type { char* map_name;int map_type; };
+ 
+-int _get_MapType( CString& name );
++int _get_MapType( const CString& name );
+ 
+ 
+ class SInventoryDialog;

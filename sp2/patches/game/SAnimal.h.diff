@@ -1,0 +1,11 @@
+--- a/SAnimal.h
++++ b/SAnimal.h
+@@ -7,7 +7,7 @@
+ #include "SActor.h"
+ #include "SAnimalIndicators.h"
+ #include "SHunterInfo.h"
+-#include "SMound.h"
++#include "smound.h"
+ 
+ 
+ ////////////////////////////////////////////////////////////

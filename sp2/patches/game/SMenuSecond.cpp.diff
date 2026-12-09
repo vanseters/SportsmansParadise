@@ -1,0 +1,13 @@
+--- a/SMenuSecond.cpp
++++ b/SMenuSecond.cpp
+@@ -5,8 +5,8 @@
+ //=============================
+ 
+ 
+-#include "stdafx.h"
+-#include "th2.h"
++#include "StdAfx.h"
++#include "TH2.h"
+ 
+ #include "SGraphics.h"
+ #include "SSurfaceDC.h"

@@ -1,0 +1,10 @@
+--- a/SInteractiveActor.cpp
++++ b/SInteractiveActor.cpp
+@@ -1,6 +1,6 @@
+ // SInteractiveActor.cpp : implementation file
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ #include "SActor.h"
+ #include "SInteractiveActor.h"

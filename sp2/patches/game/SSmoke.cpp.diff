@@ -1,0 +1,11 @@
+--- a/SSmoke.cpp
++++ b/SSmoke.cpp
+@@ -2,7 +2,7 @@
+ //
+ //////////////////////////////////////////////////////////////////////
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ 
+ #include "SSmoke.h"

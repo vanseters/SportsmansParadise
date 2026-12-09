@@ -1,0 +1,11 @@
+--- a/SViewModel.h
++++ b/SViewModel.h
+@@ -12,7 +12,7 @@
+ #include <afx.h>
+ 
+ #include "SParser.h"
+-#include "SVector.h"
++#include "svector.h"
+ 
+ class SPlayer;
+ 

@@ -1,0 +1,16 @@
+--- a/SPlayerData.cpp
++++ b/SPlayerData.cpp
+@@ -2,11 +2,11 @@
+ //
+ //////////////////////////////////////////////////////////////////////
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ #include "SPlayerData.h"
+ 
+-#include "misc.h"
++#include "Misc.h"
+ 
+ #ifdef _DEBUG
+ #undef THIS_FILE

@@ -1,0 +1,11 @@
+--- a/Utils.h
++++ b/Utils.h
+@@ -5,7 +5,7 @@
+ #define __utils_h__
+ 
+ #include <stdio.h>
+-#include "dhrend.h"
++#include "Dhrend.h"
+ 
+ int load_palette ( char* file_name, unsigned char* pal);
+ unsigned char* get_8_bmp (char *name,int *cx, int *cy, unsigned char* palette = NULL);

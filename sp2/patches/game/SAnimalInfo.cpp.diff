@@ -1,0 +1,11 @@
+--- a/SAnimalInfo.cpp
++++ b/SAnimalInfo.cpp
+@@ -5,7 +5,7 @@
+ //=============================
+ 
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "SAnimal.h"
+ #include "SSoundObj.h"
+ 

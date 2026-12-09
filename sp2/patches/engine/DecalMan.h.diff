@@ -1,0 +1,11 @@
+--- a/DecalMan.h
++++ b/DecalMan.h
+@@ -10,7 +10,7 @@
+ #ifndef __decalman_h__
+ #define __decalman_h__
+ 
+-#include "dhrend.h"
++#include "Dhrend.h"
+ 
+ #define MAX_DECALS 1000
+ 

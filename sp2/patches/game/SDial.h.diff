@@ -1,0 +1,11 @@
+--- a/SDial.h
++++ b/SDial.h
+@@ -17,7 +17,7 @@
+ class SSprite;
+ class SMultiImage;
+ 
+-#include "SVector.h"
++#include "svector.h"
+ 
+ class SDial : public CObject
+ {

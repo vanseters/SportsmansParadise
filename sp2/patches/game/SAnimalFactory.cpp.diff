@@ -1,0 +1,24 @@
+--- a/SAnimalFactory.cpp
++++ b/SAnimalFactory.cpp
+@@ -5,10 +5,10 @@
+ //=============================
+ 
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ 
+-#include <fstream.h>
++// #include <fstream.h> (unused)
+ //#include "SAnimalFactory.h"
+ #include "SAnimal.h"
+ 
+@@ -17,7 +17,7 @@
+ #include "SGameServer.h"
+ #include "SInteractiveActor.h"
+ #include "SInput.h"
+-#include "misc.h"
++#include "Misc.h"
+ #include "SSoundObj.h"
+ #include "SHunterInfo.h"
+ 

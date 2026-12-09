@@ -1,0 +1,20 @@
+--- a/SPlayer.cpp
++++ b/SPlayer.cpp
+@@ -20,7 +20,7 @@
+ 
+ 
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ 
+ #include "SPlayer.h"
+@@ -30,7 +30,7 @@
+ #include "SGameServer.h"
+ #include "ConfigData.h"
+ #include "SSoundObj.h"
+-#include "misc.h"
++#include "Misc.h"
+ #include "SHunterInfo.h"
+ #include "SScreenManager.h"
+ #include "SGameScreen.h"

@@ -1,0 +1,20 @@
+--- a/STarget.cpp
++++ b/STarget.cpp
+@@ -10,7 +10,7 @@
+ //
+ //////////////////////////////////////////////////////////////////////
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ 
+ #include "STarget.h"
+@@ -22,7 +22,7 @@
+ #include "SScreenManager.h"
+ #include "SProjectile.h"
+ #include "SCatalog.h"
+-#include "misc.h"
++#include "Misc.h"
+ #include "SFileHandler.h"
+ #include "SModel.h"
+ #include "SInput.h"

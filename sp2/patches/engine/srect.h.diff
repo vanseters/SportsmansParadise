@@ -1,0 +1,11 @@
+--- a/srect.h
++++ b/srect.h
+@@ -11,7 +11,7 @@
+ #define _SRECT_H_
+ 
+ 
+-#include "SVector.h"
++#include "svector.h"
+ 
+ #define S_COLLISION_NORMAL 0
+ #define S_COLLISION_BOUNCE 1

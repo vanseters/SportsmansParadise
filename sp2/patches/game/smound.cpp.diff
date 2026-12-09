@@ -1,0 +1,15 @@
+--- a/smound.cpp
++++ b/smound.cpp
+@@ -5,10 +5,10 @@
+ //=============================
+ 
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ 
+-#include "SMound.h"
++#include "smound.h"
+ 
+ 
+ IMPLEMENT_DYNAMIC(SMound, SActor)

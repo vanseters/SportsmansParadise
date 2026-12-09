@@ -1,0 +1,13 @@
+--- a/SProjectile.h
++++ b/SProjectile.h
+@@ -9,8 +9,8 @@
+ //****************************************************************************
+ 
+ #include "SActor.h"
+-#include "SVector.h"
+-#include "SSound.h"
++#include "svector.h"
++#include "ssound.h"
+ #include "SProjectileDefs.h"
+ 
+ //****************************************************************************

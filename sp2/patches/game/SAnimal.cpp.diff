@@ -1,0 +1,20 @@
+--- a/SAnimal.cpp
++++ b/SAnimal.cpp
+@@ -6,7 +6,7 @@
+ 
+ 
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ 
+ #include "SSoundObj.h"
+@@ -830,7 +830,7 @@
+ 
+ 		if( m_bTrace )
+ 		{
+-			sTemp.Format("[%s] %s->%s = %s", m_sIdentifier, g_sAnimalStates[iFromState], g_sAnimalStates[m_PhysicalState], m_pAnim->m_sName);
++			sTemp.Format("[%s] %s->%s = %s", (LPCTSTR)m_sIdentifier, g_sAnimalStates[iFromState], g_sAnimalStates[m_PhysicalState], m_pAnim->m_sName);
+ 			g_GameSvr.DPrint(sTemp);
+ 		}
+ 

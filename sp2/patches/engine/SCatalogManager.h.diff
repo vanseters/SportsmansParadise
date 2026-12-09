@@ -1,0 +1,13 @@
+--- a/SCatalogManager.h
++++ b/SCatalogManager.h
+@@ -18,8 +18,8 @@
+ #define AFX_SCATALOGMANAGER_H__BB649724_010D_11D2_A081_006008A3789D__INCLUDED_
+ 
+ #include "base.h"
+-#include "scatalog.h"
+-#include "scatalogitem.h"
++#include "SCatalog.h"
++#include "SCatalogItem.h"
+ 
+ #if _MSC_VER >= 1000
+ #pragma once

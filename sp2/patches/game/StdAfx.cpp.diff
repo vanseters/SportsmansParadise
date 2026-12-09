@@ -1,0 +1,11 @@
+--- a/StdAfx.cpp
++++ b/StdAfx.cpp
+@@ -2,7 +2,7 @@
+ //	updemo.pch will be the pre-compiled header
+ //	stdafx.obj will contain the pre-compiled type information
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ 
+ 
+ 

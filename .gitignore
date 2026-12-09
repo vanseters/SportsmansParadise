@@ -1,0 +1,24 @@
+# build output
+build/
+cmake-build-*/
+.vs/
+.vscode/
+.DS_Store
+
+# never commit game files or disc images
+*.iso
+*.ISO
+*.bin
+*.BIN
+*.cue
+*.CUE
+*.EXE
+*.exe
+*.DLL
+*.VBX
+*.HLP
+*.WAV
+*.FFA
+sp1-data/
+build-sp2/
+sp2src/

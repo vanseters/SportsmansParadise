@@ -1,0 +1,11 @@
+--- a/SMesh.h
++++ b/SMesh.h
+@@ -18,7 +18,7 @@
+ #pragma once
+ #endif // _MSC_VER >= 1000
+ 
+-#include "SResource.h"
++#include "sresource.h"
+ 
+ #define MAX_VERTES			500
+ #define MAX_TRIANGLES		500

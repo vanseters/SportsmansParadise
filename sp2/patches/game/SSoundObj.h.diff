@@ -1,0 +1,11 @@
+--- a/SSoundObj.h
++++ b/SSoundObj.h
+@@ -412,7 +412,7 @@
+ 		BOOL SetFrequency(SDXSoundBuffer* pBuffer, DWORD dwFrequency);
+ 		BOOL SetPosition(SDXSound3DBuffer* pBuffer, int x = 0, int y = 0, int z = 0);
+ 		ActorSoundInfo* CreateActorSound(UINT id, SActor* pActor);
+-		PlayActorSound(ActorSoundInfo* pActorSound, DWORD dwFlags = 0, DWORD dwApply = DS3D_DEFERRED, BOOL bPlayFromStart = FALSE);
++		BOOL PlayActorSound(ActorSoundInfo* pActorSound, DWORD dwFlags = 0, DWORD dwApply = DS3D_DEFERRED, BOOL bPlayFromStart = FALSE);
+ 
+ 	protected:
+ 		SDXSoundBuffer*		m_pSoundBuffer;

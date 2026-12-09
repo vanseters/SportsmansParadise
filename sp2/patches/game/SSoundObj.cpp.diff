@@ -1,0 +1,24 @@
+--- a/SSoundObj.cpp
++++ b/SSoundObj.cpp
+@@ -11,10 +11,10 @@
+ //
+ // ============================================================================
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "SCatalog.h"
+ #include "SActor.h"
+-#include "ssoundobj.h"
++#include "SSoundObj.h"
+ #include "ConfigData.h"
+ #include "math.h"
+ 
+@@ -1302,7 +1302,7 @@
+ BOOL SSound::UpdateActorSounds(BOOL bForce)
+ {
+ 	//update time is configured in the settings program as resolution
+-	static dwTime = GetTickCount();
++	static DWORD dwTime = GetTickCount();
+ 	if(GetTickCount() - dwTime < m_i3DUpdateTime  && !bForce)
+ 		return FALSE;
+ //	TRACE("Sound Update Time is %d\n", m_i3DUpdateTime);

@@ -1,0 +1,22 @@
+--- a/SSkeet.cpp
++++ b/SSkeet.cpp
+@@ -2,8 +2,8 @@
+ //
+ //////////////////////////////////////////////////////////////////////
+ 
+-#include "stdafx.h"
+-#include "th2.h"
++#include "StdAfx.h"
++#include "TH2.h"
+ 
+ #include "SPlayer.h"
+ #include "SActorManager.h"
+@@ -12,7 +12,7 @@
+ #include "SScreenManager.h"
+ #include "SCatalog.h"
+ #include "SGameServer.h"
+-#include "misc.h"
++#include "Misc.h"
+ #include "SScreenTargetRange.h"
+ 
+ #include "SProjectile.h"

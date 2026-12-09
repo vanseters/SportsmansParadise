@@ -1,0 +1,20 @@
+--- a/SHunterInfo.h
++++ b/SHunterInfo.h
+@@ -11,7 +11,7 @@
+ #pragma once
+ #endif // _MSC_VER >= 1000
+ 
+-#include "SVector.h"
++#include "svector.h"
+ 
+ //********************************************************************
+ 
+@@ -43,7 +43,7 @@
+ 
+ 
+ 
+-bool _Get_MapTagValue( CString& _sTagValue, CString& sTag, CString& sMapFileName ); 
++bool _Get_MapTagValue( CString& _sTagValue, const CString& sTag, const CString& sMapFileName ); 
+ 
+ ////////////////////////////////////////////
+ 

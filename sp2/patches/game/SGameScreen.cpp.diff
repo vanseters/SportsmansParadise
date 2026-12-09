@@ -1,0 +1,48 @@
+--- a/SGameScreen.cpp
++++ b/SGameScreen.cpp
+@@ -18,7 +18,7 @@
+ //
+ // ============================================================================
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ 
+ #include "SGameScreen.h"
+@@ -734,28 +734,28 @@
+ 
+ 	if ( pActor)
+ 	{
+-		sDisplay.Format("Position [M]: %s", pActor->m_Position.Format());
++		sDisplay.Format("Position [M]: %s", (LPCTSTR)pActor->m_Position.Format());
+ 		dc->TextOut(15, y, sDisplay, sDisplay.GetLength());
+ 		y += 15;
+-		sDisplay.Format("Position [C]: %s", (pActor->m_Position * MAP_COORDS_PER_METER).Format());
++		sDisplay.Format("Position [C]: %s", (LPCTSTR)(pActor->m_Position * MAP_COORDS_PER_METER).Format());
+ 		dc->TextOut(15, y, sDisplay, sDisplay.GetLength());
+ 		y += 15;
+-		sDisplay.Format("Velocity [M/s]: %s", pActor->m_Velocity.Format());
++		sDisplay.Format("Velocity [M/s]: %s", (LPCTSTR)pActor->m_Velocity.Format());
+ 		dc->TextOut(15, y, sDisplay, sDisplay.GetLength());
+ 		y += 20;
+-		sDisplay.Format("Orientation [A]: %s", pActor->m_Orientation.GetAngles().Format());
++		sDisplay.Format("Orientation [A]: %s", (LPCTSTR)pActor->m_Orientation.GetAngles().Format());
+ 		dc->TextOut(15, y, sDisplay, sDisplay.GetLength());
+ 		y += 15;
+-		sDisplay.Format("Orientation [V]: %s", pActor->m_Orientation.Format());
++		sDisplay.Format("Orientation [V]: %s", (LPCTSTR)pActor->m_Orientation.Format());
+ 		dc->TextOut(15, y, sDisplay, sDisplay.GetLength());
+ 		y += 15;
+-		sDisplay.Format("Offset Position [M]: %s", pActor->m_OffsetPosition.Format());
++		sDisplay.Format("Offset Position [M]: %s", (LPCTSTR)pActor->m_OffsetPosition.Format());
+ 		dc->TextOut(15, y, sDisplay, sDisplay.GetLength());
+ 		y += 15;
+-		sDisplay.Format("Offset Angles [A]: %s", pActor->m_OffsetAngles.Format());
++		sDisplay.Format("Offset Angles [A]: %s", (LPCTSTR)pActor->m_OffsetAngles.Format());
+ 		dc->TextOut(15, y, sDisplay, sDisplay.GetLength());
+ 		y += 15;
+-		sDisplay.Format("Spin [A/s]: %s", pActor->m_OrientationVelocity.Format());
++		sDisplay.Format("Spin [A/s]: %s", (LPCTSTR)pActor->m_OrientationVelocity.Format());
+ 		dc->TextOut(15, y, sDisplay, sDisplay.GetLength());
+ 		y += 15;
+ 	}

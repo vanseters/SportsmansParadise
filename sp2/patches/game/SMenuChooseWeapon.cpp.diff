@@ -1,0 +1,22 @@
+--- a/SMenuChooseWeapon.cpp
++++ b/SMenuChooseWeapon.cpp
+@@ -11,8 +11,8 @@
+ //
+ //////////////////////////////////////////////////////////////////////
+ 
+-#include "stdafx.h"
+-#include "SDIB.h"
++#include "StdAfx.h"
++#include "sdib.h"
+ #include "SGraphics.h"
+ #include "SSoundObj.h"
+ #include "SInterface.h"
+@@ -21,7 +21,7 @@
+ #include "SResourceTypes.h"
+ #include "SCatalog.h"
+ #include "SHunterInfo.h"
+-#include "Resource.h"
++#include "resource.h"
+ #include "SWeaponDefs.h"
+ #include "ConfigData.h"
+ #include "SInput.h"

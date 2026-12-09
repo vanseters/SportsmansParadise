@@ -1,0 +1,46 @@
+--- a/SMenuLogBook.cpp
++++ b/SMenuLogBook.cpp
+@@ -5,10 +5,10 @@
+ //=============================
+ 
+ 
+-#include "stdafx.h"
+-#include "th2.h"
+-
+-#include "SDIB.h"
++#include "StdAfx.h"
++#include "TH2.h"
++
++#include "sdib.h"
+ #include "SGraphics.h"
+ #include "SSoundObj.h"
+ #include "SInterface.h"
+@@ -286,12 +286,12 @@
+ 						"Weapon:  %s\n"
+ 						"Date:  %s\n"
+ 						"Cheated:  %s\n",
+-						m_pTrophy->m_sSpecies,
++						(LPCTSTR)m_pTrophy->m_sSpecies,
+ 						m_pTrophy->m_iSex ? "Female":"Male",
+ 						m_pTrophy->m_fWeight,
+ 						m_pTrophy->m_fShotDistance,
+-						m_pTrophy->m_sLocation,
+-						m_pTrophy->m_sWeaponUsed,
++						(LPCTSTR)m_pTrophy->m_sLocation,
++						(LPCTSTR)m_pTrophy->m_sWeaponUsed,
+ 						m_pTrophy->m_Date.Format("%A, %B %d, %Y").GetBuffer(0),
+ 						m_pTrophy->m_bCheated ? "Yes":"No"
+ 					);
+@@ -306,9 +306,9 @@
+ 						"Cheated:  %s\n\n"
+ 						"Killed Animals: %d\n"
+ 						"Shots Fired: %d\n"   ,
+-						m_pTrophy->m_sSpecies,
+-						m_pTrophy->m_sLocation,
+-						m_pTrophy->m_sWeaponUsed,
++						(LPCTSTR)m_pTrophy->m_sSpecies,
++						(LPCTSTR)m_pTrophy->m_sLocation,
++						(LPCTSTR)m_pTrophy->m_sWeaponUsed,
+ 						m_pTrophy->m_Date.Format("%A, %B %d, %Y").GetBuffer(0),
+ 						m_pTrophy->m_bCheated ? "Yes":"No",
+ 						m_pTrophy->m_iCountKilledAnimals,

@@ -1,0 +1,25 @@
+--- a/SGameRunAppState.cpp
++++ b/SGameRunAppState.cpp
+@@ -1,7 +1,7 @@
+ // SGameRunAppState.cpp: implementation of the SGameRunAppState class.
+ //
+ //////////////////////////////////////////////////////////////////////
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ #include "SScreenManager.h"
+ #include "SGameRunAppState.h"
+@@ -12,11 +12,11 @@
+ #include "SCatalog.h"
+ #include "SMsgHandler.h"
+ #include "SActorManager.h"
+-#include "SDXSound.h"
++#include "sdxsound.h"
+ #include "SInput.h"
+ #include "SScreen.h"
+ #include "SCommandWnd.h"
+-#include "misc.h"
++#include "Misc.h"
+ 
+ #ifdef _DEBUG
+ #undef THIS_FILE

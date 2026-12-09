@@ -1,0 +1,124 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  macos-arm64:
+    runs-on: macos-latest        # Apple Silicon runner
+    steps:
+      - uses: actions/checkout@v5
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+      - name: Build
+        run: cmake --build build --config Release -j 4
+      - name: Package (disk image)
+        run: |
+          codesign --force --deep -s - build/SportsmansParadise.app   # ad-hoc signature (required on Apple Silicon)
+          mkdir -p dmg
+          cp -R build/SportsmansParadise.app "dmg/Sportsman's Paradise.app"
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname "Sportsman's Paradise" -srcfolder dmg -ov -format UDZO build/SportsmansParadise-Mac.dmg
+      - uses: actions/upload-artifact@v6
+        with:
+          name: SportsmansParadise-Mac
+          path: build/SportsmansParadise-Mac.dmg
+
+  windows-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Configure
+        run: cmake -S . -B build -A x64
+      - name: Build
+        run: cmake --build build --config Release -j 4
+      - name: Package
+        shell: pwsh
+        run: Copy-Item build/Release/SportsmansParadise.exe build/SportsmansParadise-Windows.exe
+      - uses: actions/upload-artifact@v6
+        with:
+          name: SportsmansParadise-Windows
+          path: build/SportsmansParadise-Windows.exe
+
+  linux-x64:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Dependencies
+        run: sudo apt-get update && sudo apt-get install -y libgl-dev libasound2-dev libpulse-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev libwayland-dev libxkbcommon-dev
+      - name: Build
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j 4
+      - uses: actions/upload-artifact@v6
+        with:
+          name: SportsmansParadise-Linux-x64
+          path: build/SportsmansParadise
+
+  # Sportsman's Paradise 2 is built from the game's source code on the user's own CD, so CI can
+  # only build and test the parts that don't need it (MFC/Win32 layer, software Direct3D device).
+  sp2-check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            configure: cmake -S sp2 -B build-sp2 -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DSP2_HEADLESS=ON
+          - os: macos-latest
+            configure: cmake -S sp2 -B build-sp2 -DCMAKE_BUILD_TYPE=Release -DSP2_HEADLESS=ON
+          - os: windows-latest
+            configure: cmake -S sp2 -B build-sp2 -G "Visual Studio 17 2022" -A x64 -T ClangCL -DSP2_HEADLESS=ON
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Configure
+        run: ${{ matrix.configure }}
+      - name: Build
+        run: cmake --build build-sp2 --config Release -j 4
+      - name: Prep tool
+        run: |
+          cmake -S sp2/tools/prep -B build-sp2/prep -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-sp2/prep --config Release
+      - name: Test
+        run: ctest --test-dir build-sp2 -C Release --output-on-failure
+
+  # Every change to main replaces the "latest build" download page (the repo's Releases page)
+  release:
+    needs: [macos-arm64, windows-x64]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish download page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'EOF'
+          ## How to install
+
+          **You need:** a Mac with Apple Silicon (M1 or newer, macOS 11+) or a 64-bit Windows 10/11 PC, and your *Sportsman's Paradise* CD as a disc image (an .iso file, or a .cue/.bin pair). The *Sportsman's Paradise Value Classics Collection* disc works too.
+
+          ### Mac
+          1. Download **SportsmansParadise-Mac.dmg** below and open it.
+          2. Drag **Sportsman's Paradise** onto the **Applications** folder, then open it from Applications.
+          3. The first time, macOS says it can't verify the app. Click **Done**, open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only need to do this once.
+
+          ### Windows
+          1. Download **SportsmansParadise-Windows.exe** below (if your browser warns about it, choose **Keep**). There is nothing to install.
+          2. Double-click it. If a blue "Windows protected your PC" box appears, click **More info → Run anyway**. You only need to do this once.
+
+          ### First launch (both)
+          Click **Choose CD image…** and select your disc image. The games are copied from it (about 25 MB), then the title menu opens (or, with the original *Sportsman's Paradise* CD, the game menu).
+
+          ### Sportsman's Paradise 2
+          The collection's second title is compiled from the game's source code on your CD, which may not be shared, so it isn't in these downloads. To add it, build it once on your own computer with `build-sp2.sh` (Mac) or `build-sp2.bat` (Windows): see the [README](https://github.com/vanseters/SportsmansParadise#sportsmans-paradise-2).
+          EOF
+          gh release delete latest --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
+          gh release create latest dist/SportsmansParadise-Mac.dmg dist/SportsmansParadise-Windows.exe \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Sportsman's Paradise (latest build)" --notes-file notes.md

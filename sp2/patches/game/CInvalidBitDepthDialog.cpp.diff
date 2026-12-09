@@ -1,0 +1,11 @@
+--- a/CInvalidBitDepthDialog.cpp
++++ b/CInvalidBitDepthDialog.cpp
+@@ -1,7 +1,7 @@
+ // CInvalidBitDepthDialog.cpp : implementation file
+ //
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ #include "CInvalidBitDepthDialog.h"
+ 

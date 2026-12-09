@@ -1,0 +1,20 @@
+--- a/SInvMap.cpp
++++ b/SInvMap.cpp
+@@ -19,7 +19,7 @@
+ //
+ // ============================================================================
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ 
+ #include "SInvMap.h"
+@@ -35,7 +35,7 @@
+ #include "SCatalog.h"
+ #include "SSurfaceDC.h"
+ #include "SAnimal.h"
+-#include "SResource.h"
++#include "sresource.h"
+ 
+ extern SGraphics    g_Graphics;
+ extern SGameServer  g_GameSvr;

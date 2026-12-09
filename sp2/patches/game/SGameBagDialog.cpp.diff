@@ -1,0 +1,29 @@
+--- a/SGameBagDialog.cpp
++++ b/SGameBagDialog.cpp
+@@ -2,7 +2,7 @@
+ //
+ //////////////////////////////////////////////////////////////////////
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ 
+ #include "SGraphics.h"
+ #include "SCursorMonitor.h"
+@@ -11,7 +11,7 @@
+ #include "SCatalog.h"
+ #include "SDialog.h"
+ #include "STextCtrl.h"
+-#include "SmultiImage.h"
++#include "SMultiImage.h"
+ 
+ //#include "SItemDesc.h"
+ //#include "SShellItem.h"
+@@ -94,7 +94,7 @@
+ 			while ( pos )
+ 			{
+ 				pEntry = m_Entries.GetNext(pos);
+-				sTemp.Format("%d %s %s\n", pEntry->m_iCount, pEntry->m_sGender, pEntry->m_sName);
++				sTemp.Format("%d %s %s\n", pEntry->m_iCount, (LPCTSTR)pEntry->m_sGender, (LPCTSTR)pEntry->m_sName);
+ 				sDisplay += sTemp;
+ 			}
+ 

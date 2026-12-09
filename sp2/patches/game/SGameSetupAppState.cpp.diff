@@ -1,0 +1,17 @@
+--- a/SGameSetupAppState.cpp
++++ b/SGameSetupAppState.cpp
+@@ -3,12 +3,12 @@
+ // SGameSetupAppState.cpp: implementation of the SGameSetupAppState class.
+ //
+ //////////////////////////////////////////////////////////////////////
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ #include "SScreenManager.h"
+ #include "SGameSetupAppState.h"
+ #include "SSoundObj.h"
+-#include "SMSgHandler.h"
++#include "SMsgHandler.h"
+ #include "SGraphics.h"
+ #include "SInput.h"
+ #include "SScreen.h"

@@ -1,0 +1,20 @@
+--- a/SSpriteCanvas.h
++++ b/SSpriteCanvas.h
+@@ -37,7 +37,7 @@
+ 	virtual void        FrameRect( CRect* r, CBrush *b );
+ 	virtual void        Rectangle( CRect* r );
+ 	virtual void        InvertRect( CRect* r );
+-	virtual void        TextOut( int x, int y, CString& str, int len );
++	virtual void        TextOut( int x, int y, const CString& str, int len );
+     virtual CPoint      MoveTo( int x, int y )      { return MoveTo(CPoint(x, y)); }
+     virtual CPoint      MoveTo( POINT point );
+     virtual BOOL        LineTo( int x, int y )      { return LineTo(CPoint(x, y)); }
+@@ -46,7 +46,7 @@
+     virtual COLORREF    GetPixel( POINT point );
+     virtual COLORREF    SetPixel( int x, int y, COLORREF crColor )  { return SetPixel(CPoint(x, y), crColor); }
+     virtual COLORREF    SetPixel( POINT point, COLORREF crColor );
+-	virtual void        DrawText(CString& str, CRect& rect, UINT uiFormat);
++	virtual void        DrawText(const CString& str, const CRect& rect, UINT uiFormat);
+     virtual BOOL        Blt(int x, int y, SSprite* pSprite) { return Blt(CPoint(x, y), pSprite); }
+     virtual BOOL        Blt(POINT point, SSprite* pSprite);
+     virtual HGDIOBJ     SelectObject( HGDIOBJ hgdiobj ); 

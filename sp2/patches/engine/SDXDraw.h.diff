@@ -1,0 +1,36 @@
+--- a/SDXDraw.h
++++ b/SDXDraw.h
+@@ -26,6 +26,7 @@
+ #define D3DNULLDEVREFERENCEID	IID_IDirect3DNullDevice	
+ 
+ class SDXPalette;
++class SDXDraw;
+ class SDXSurface;
+ class SDXClipper;
+ class SDIB;
+@@ -40,7 +41,6 @@
+ typedef LPDIRECTDRAWSURFACE4	LPDDSURF;
+ typedef LPDDSURFACEDESC2	LPDDSURFDESC;
+ typedef DDSURFACEDESC2		DDSURFDESC;
+-typedef DDSCAPS2		DDOBJCAPS;
+ 
+ // Direct3D typedefs
+ typedef LPDIRECT3D3		LPD3D;
+@@ -127,7 +127,7 @@
+ 
+ public:
+ 	BOOL ResetTransparentColor();
+-	BOOL TextOut(int x, int y, CString& str, int len);
++	BOOL TextOut(int x, int y, const CString& str, int len);
+ 	static int			m_nNumSurfaces;		// number of surfaces added including the primary
+ 	static DWORD		m_dwMemoryUsage;	// memory used by surfaces
+ 
+@@ -227,7 +227,7 @@
+ 	virtual ~SDXPalette();
+ 
+ 	// palette construction methods
+-	CreatePalette(SResource* pResource, SDXDraw* pDraw,
++	BOOL CreatePalette(SResource* pResource, SDXDraw* pDraw,
+ 	BOOL bStaticSysColors = FALSE);
+ 	void SetSystemColors();
+ 	void Draw(SDXSurface* pSurface);

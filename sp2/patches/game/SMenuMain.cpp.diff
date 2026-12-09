@@ -1,0 +1,13 @@
+--- a/SMenuMain.cpp
++++ b/SMenuMain.cpp
+@@ -6,8 +6,8 @@
+ 
+ 
+ 
+-#include "stdafx.h"
+-//#include "SDIB.h"
++#include "StdAfx.h"
++//#include "sdib.h"
+ #include "SGraphics.h"
+ #include "SSoundObj.h"
+ #include "SInterface.h"

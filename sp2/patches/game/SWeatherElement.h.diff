@@ -1,0 +1,11 @@
+--- a/SWeatherElement.h
++++ b/SWeatherElement.h
+@@ -29,7 +29,7 @@
+ } CUBE_SIDE;
+ 
+ class SWeather;
+-#include "SWeatherpoint.h"
++#include "SWeatherPoint.h"
+         
+ class SWeatherElement : public CObject  
+ {

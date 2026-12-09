@@ -1,0 +1,24 @@
+--- a/SParser.h
++++ b/SParser.h
+@@ -24,8 +24,8 @@
+ #include "SModel.h"
+ #include "STexture.h"
+ #include "SSMObject.h"
+-#include "SMapUpland.h"
+-#include "SVector.h"
++#include "smapupland.h"
++#include "svector.h"
+ #include <afxtempl.h>
+ #include <limits.h>
+ #include <float.h>
+@@ -184,6 +184,10 @@
+ 	virtual CollideDesc*	DescribeCollision(void) { return &DescCollide; }
+ 	virtual void			SetTreeType(int Address, BYTE TreeNum, short Type)=0;
+ 	virtual BOOL			VerifyPlace(SVector &Place)=0;
++	// MSVC let temporaries bind to the non-const versions; these overloads do the same.
++	BOOL VerifyMove(const SVector &To, const SVector &From, float ObjLow, float ObjHigh, DWORD ObjFlags)
++		{ SVector t = To, f = From; return VerifyMove(t, f, ObjLow, ObjHigh, ObjFlags); }
++	BOOL VerifyPlace(const SVector &Place) { SVector p = Place; return VerifyPlace(p); }
+ 	virtual double			HitGround(double X, double Y)=0;
+ 
+ 	// Callback Stuff

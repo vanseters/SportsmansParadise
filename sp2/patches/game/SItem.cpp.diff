@@ -1,0 +1,11 @@
+--- a/SItem.cpp
++++ b/SItem.cpp
+@@ -712,7 +712,7 @@
+ 				g_Graphics.RenderScopeView( DEFAULT_SCOPE_ADJUST * m_fScopeMag, m_pSurface, m_pScopeGrid );
+ 			}
+ 			else  
+-				g_Graphics.RenderScopeView( DEFAULT_SCOPE_ADJUST * m_fScopeMag, g_Graphics.m_pSoftSurf, NULL );
++				g_Graphics.RenderScopeView( DEFAULT_SCOPE_ADJUST * m_fScopeMag, g_Graphics.m_pSoftSurf, 0 ); // MSVC resolved NULL to the int overload
+ 		}
+ 
+ 		m_pViewModel->Visible() = true;

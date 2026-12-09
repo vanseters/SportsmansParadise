@@ -1,0 +1,11 @@
+--- a/SButtonText.cpp
++++ b/SButtonText.cpp
+@@ -2,7 +2,7 @@
+ //
+ //////////////////////////////////////////////////////////////////////
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "SButton.h"
+ #include "STextCtrl.h"
+ 

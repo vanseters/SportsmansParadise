@@ -1,0 +1,20 @@
+--- a/SInventoryDialog.cpp
++++ b/SInventoryDialog.cpp
+@@ -5,7 +5,7 @@
+ //=============================
+ 
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ 
+ #include "SGraphics.h"
+ #include "SSoundObj.h"
+@@ -15,7 +15,7 @@
+ #include "SCatalog.h"
+ #include "SDialog.h"
+ #include "STextCtrl.h"
+-#include "SmultiImage.h"
++#include "SMultiImage.h"
+ #include "SButtonText.h"
+ #include "SToolTipCtrl.h"
+ 

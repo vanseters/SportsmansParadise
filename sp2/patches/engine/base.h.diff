@@ -1,0 +1,11 @@
+--- a/base.h
++++ b/base.h
+@@ -8,7 +8,7 @@
+ // ============================================================================
+ 
+ #ifdef _GEOMAX_INCLUDE
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #endif
+ 
+ #define VC_EXTRALEAN		// Exclude rarely-used stuff from Windows headers

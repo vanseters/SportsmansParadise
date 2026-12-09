@@ -1,0 +1,38 @@
+--- a/SWeather.cpp
++++ b/SWeather.cpp
+@@ -11,7 +11,7 @@
+ //
+ // ============================================================================
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ 
+ #include "SWeather.h"
+@@ -174,7 +174,7 @@
+             (m_NextState == WEATHER_STATE_BAD) ? "BAD" : "GOOD", m_dwWeatherTime / 60000);
+ }
+ 
+-void SWeather::SetViewWindow(CRect& rect)
++void SWeather::SetViewWindow(const CRect& rect)
+ {
+     m_ViewWindow = rect;
+ }
+@@ -614,7 +614,7 @@
+     {
+         // Check for lighting more often when more intense
+         if(_GetGameTime() - m_dwDoLightningTime >
+-            unsigned int(30000 - (2500 * m_pElement->GetIntensity())))
++            (unsigned int)(30000 - (2500 * m_pElement->GetIntensity())))
+         {
+             int iLightningRandom = rand() % 100;
+ 
+@@ -700,7 +700,7 @@
+     }
+ }
+ 
+-SVector SWeather::GetRelativeWind(SVector& vPointOfView)
++SVector SWeather::GetRelativeWind(const SVector& vPointOfView)
+ {
+     static SVector lastWind, lastPoV, vRet;
+     if (lastWind != m_WindVector || lastPoV != vPointOfView)

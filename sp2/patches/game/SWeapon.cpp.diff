@@ -1,0 +1,28 @@
+--- a/SWeapon.cpp
++++ b/SWeapon.cpp
+@@ -10,7 +10,7 @@
+ // Purpose:		Defines a basic game weapon
+ //****************************************************************************
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ 
+ #include "SActor.h"
+ #include "Misc.h"
+@@ -241,14 +241,14 @@
+ 			if( m_nScopeID != 0 ) // weapon have scope
+ 				g_Graphics.RenderScopeView( m_fScopeMag* DEFAULT_SCOPE_ADJUST, m_pSurface, m_pScopeGrid );
+ 			else
+-				g_Graphics.RenderScopeView( m_fScopeMag* DEFAULT_SCOPE_ADJUST, m_pSurface, NULL );
++				g_Graphics.RenderScopeView( m_fScopeMag* DEFAULT_SCOPE_ADJUST, m_pSurface, 0 ); // MSVC resolved NULL to the int overload
+ 		}
+ 		else 
+ 		{
+ 			if( m_nScopeID != 0 ) // weapon have scope
+ 				g_Graphics.RenderScopeView(m_fScopeMag* DEFAULT_SCOPE_ADJUST, g_Graphics.m_pSoftSurf, m_pScopeGrid );
+ 			else
+-				g_Graphics.RenderScopeView(m_fScopeMag* DEFAULT_SCOPE_ADJUST, g_Graphics.m_pSoftSurf, NULL );
++				g_Graphics.RenderScopeView(m_fScopeMag* DEFAULT_SCOPE_ADJUST, g_Graphics.m_pSoftSurf, 0 ); // MSVC resolved NULL to the int overload
+ 		}
+ 
+ 		m_pViewModel->Visible() = true;

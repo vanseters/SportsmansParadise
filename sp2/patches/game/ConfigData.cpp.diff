@@ -1,0 +1,11 @@
+--- a/ConfigData.cpp
++++ b/ConfigData.cpp
+@@ -2,7 +2,7 @@
+ //
+ //////////////////////////////////////////////////////////////////////
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "ConfigData.h"
+ #include "SLibraryIncs.h"
+ #include "SInput.h"

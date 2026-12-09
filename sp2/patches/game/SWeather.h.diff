@@ -1,0 +1,29 @@
+--- a/SWeather.h
++++ b/SWeather.h
+@@ -14,7 +14,7 @@
+ #ifndef _SWEATHER_H_
+ #define _SWEATHER_H_
+ 
+-#include "SVector.h"
++#include "svector.h"
+ #include "SParser.h"
+ 
+ class SSprite;
+@@ -66,7 +66,7 @@
+     void                ForceSpecial(WEATHER_SPECIAL iType);
+     void                ForceIntensity(int iIntensity);
+     void                SetWeatherOption(WEATHER_TYPE iType, BOOL bVal);
+-    void                SetViewWindow(CRect& rect);
++    void                SetViewWindow(const CRect& rect);
+     void                SetViewWindow(int x1, int y1, int x2, int y2);
+     void                Update(SSurface* pTargetSurface);
+     void				Render(SSurface* pTargetSurface, CRect* pWindowTargetRect = NULL, CPoint* pWindowOffset = NULL);
+@@ -80,7 +80,7 @@
+     int                 IsWeathering(void);
+     BOOL                IsDark(void);
+ 	SVector&            Wind(void)                  { return m_WindVector; }
+-    SVector             GetRelativeWind(SVector& vPointOfView);
++    SVector             GetRelativeWind(const SVector& vPointOfView);
+     CRect&              ViewWindow(void)            { return m_ViewWindow; }
+     double              MaxWind(void)               { return MAX_WIND; }
+ 	UINT&				LastRainTime(void)			{ return m_uiLastRainTime; }

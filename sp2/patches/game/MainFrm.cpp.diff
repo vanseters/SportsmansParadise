@@ -1,0 +1,11 @@
+--- a/MainFrm.cpp
++++ b/MainFrm.cpp
+@@ -1,7 +1,7 @@
+ // MainFrm.cpp : implementation of the CMainFrame class
+ //
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ 
+ #include "MainFrm.h"

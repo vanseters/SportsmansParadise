@@ -1,0 +1,24 @@
+--- a/SGraphics.h
++++ b/SGraphics.h
+@@ -22,10 +22,10 @@
+ #include <afxmt.h>
+ #include "SDXDraw.h"
+ #include "SDXDrawDrivers.h"
+-#include "SDIB.h"
++#include "sdib.h"
+ #include "SSprite.h"
+ #include "SSpriteList.h"
+-#include "SVector.h"
++#include "svector.h"
+ #include "SFont.h"
+ 
+ extern void* DialogCallBack( void* pData, BYTE nType );
+@@ -155,7 +155,7 @@
+ 	SPalette*	GetPalette()			{ return m_pPalette;}
+ 	void		SetZoomIndicator( BOOL bFlag )	{ m_bZoomIndicator = bFlag; }	
+ 	void		SetZoomFactor( float fFactor )	{ m_fZoomFactor = fFactor; }
+-    void        SetGlobalFont(CString& sFontName);
++    void        SetGlobalFont(const CString& sFontName);
+    	SFont*      GetGlobalFont() { return m_pGlobalFont; }
+ 	SDXDrawDrivers	&Drivers()			{ return m_Drivers; }
+ 	BOOL UseDirect3D() { return m_bUseDirect3D; }

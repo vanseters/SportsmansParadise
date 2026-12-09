@@ -1,0 +1,17 @@
+--- a/sgraphicslib.h
++++ b/sgraphicslib.h
+@@ -17,11 +17,11 @@
+ #include <d3dtypes.h>
+ #include <ddraw.h>
+ #include <objbase.h>
+-#include "SDib.h"
++#include "sdib.h"
+ #include "SModel.h"
+ #include "SComponent.h"
+-#include "sdxdraw.h"
+-#include "sdxdrawdrivers.h"
++#include "SDXDraw.h"
++#include "SDXDrawDrivers.h"
+ #include "SFrame.h"
+ #include "SSprite.h"
+ #include "SScaledSprite.h"

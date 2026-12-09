@@ -1,0 +1,22 @@
+--- a/SFont.h
++++ b/SFont.h
+@@ -14,7 +14,7 @@
+ #ifndef _SFONT_H_
+ #define _SFONT_H_
+ 
+-#include "SResource.h"
++#include "sresource.h"
+ 
+ class SResourceVisitor;
+ class SDXDraw;
+@@ -42,8 +42,8 @@
+ 	virtual BOOL Load(CFile* fp);
+ 
+     virtual CSize GetTextExtent(LPCTSTR lpszString, int iLen = -1);
+-    virtual void  TextOut( int x, int y, CString& str, int len, SSurface* pTargetSurface);
+-    virtual void  DrawText(CString& str, CRect& rect, UINT uiFormat, SSurface* pTargetSurface);
++    virtual void  TextOut( int x, int y, const CString& str, int len, SSurface* pTargetSurface);
++    virtual void  DrawText(const CString& str, const CRect& rect, UINT uiFormat, SSurface* pTargetSurface);
+ 
+ 	virtual void Serialize( CArchive& ar );
+ 

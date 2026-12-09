@@ -1,0 +1,21 @@
+--- a/SceneMan.h
++++ b/SceneMan.h
+@@ -11,12 +11,12 @@
+ #ifndef __sceneman_h__
+ #define __sceneman_h__
+ 
+-#include "dhrend.h"  // the "API" header, we are going to use some data stuctures defined there
+-
+-#include "textureman.h"
+-#include "decalman.h"
+-#include "modelman.h"
+-#include "surfcache.h"
++#include "Dhrend.h"  // the "API" header, we are going to use some data stuctures defined there
++
++#include "TextureMan.h"
++#include "DecalMan.h"
++#include "ModelMan.h"
++#include "SurfCache.h"
+ 
+ #define MEMORY_FRIENDLY
+ 

@@ -1,0 +1,10 @@
+--- a/SFileHandler.h
++++ b/SFileHandler.h
+@@ -26,6 +26,7 @@
+ 	CString m_strPathPrefix;
+ 	BOOL GetFileID( int index, CString& fID );
+ 	BOOL GetFile( CString& fileID, CString& fPath );
++	BOOL GetFile( const CString& fileID, CString& fPath ) { CString id = fileID; return GetFile(id, fPath); }
+ 	BOOL GetFile( int index, CString& fPath );
+ 	void SetFilePath( int index, CString& path);
+ 	int FileCount();

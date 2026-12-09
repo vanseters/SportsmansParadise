@@ -1,0 +1,11 @@
+--- a/SGPS.cpp
++++ b/SGPS.cpp
+@@ -11,7 +11,7 @@
+ //
+ // ============================================================================
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ 
+ //#include "STamagotchi.h"

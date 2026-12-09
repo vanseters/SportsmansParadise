@@ -1,0 +1,11 @@
+--- a/SSoundEmitter.h
++++ b/SSoundEmitter.h
+@@ -9,7 +9,7 @@
+ #pragma once
+ #endif // _MSC_VER >= 1000
+ 
+-#include "SResource.h"
++#include "sresource.h"
+ 
+ class SResourceVisitor;
+ 

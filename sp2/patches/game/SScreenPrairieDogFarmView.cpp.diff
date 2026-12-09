@@ -1,0 +1,11 @@
+--- a/SScreenPrairieDogFarmView.cpp
++++ b/SScreenPrairieDogFarmView.cpp
+@@ -5,7 +5,7 @@
+ //=============================
+ 
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ 
+ #include "TH2.h"
+ 

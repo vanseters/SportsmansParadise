@@ -1,0 +1,31 @@
+--- a/SMenuChooseLocation.cpp
++++ b/SMenuChooseLocation.cpp
+@@ -5,7 +5,7 @@
+ //=============================
+ 
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ 
+ //#include "updemo.h"
+ 
+@@ -83,7 +83,7 @@
+ };
+ const int g_NumMaps = 5;	// NOTE: number of maps is fixed and begin from [0] 
+ 
+-int _get_MapType( CString& name )
++int _get_MapType( const CString& name )
+ {
+ 	int t = 0;
+ 	for( int i=0; i < g_NumMaps; i++ )
+@@ -294,8 +294,8 @@
+ 	{
+ 		CString sTmp;
+ 		sTmp.Format("Name: %s \n\n %s", 
+-			m_Mapdata[m_CurrentMap].m_MapName, 
+-			m_Mapdata[m_CurrentMap].m_MapDescription );
++			(LPCTSTR)m_Mapdata[m_CurrentMap].m_MapName, 
++			(LPCTSTR)m_Mapdata[m_CurrentMap].m_MapDescription );
+ 
+ 		m_pTextName->SetWindowText( sTmp );
+ 

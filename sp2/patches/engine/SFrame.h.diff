@@ -1,0 +1,11 @@
+--- a/SFrame.h
++++ b/SFrame.h
+@@ -16,7 +16,7 @@
+ 
+ class SDXSurface;
+ typedef SDXSurface SSurface;
+-#include "SResource.h"
++#include "sresource.h"
+ 
+ class SFrame : public SResource  
+ {

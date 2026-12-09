@@ -1,0 +1,336 @@
+--- a/TH2.cpp
++++ b/TH2.cpp
+@@ -6,7 +6,7 @@
+ 
+ 
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ 
+ #include "SIntroAppState.h"
+@@ -301,57 +301,14 @@
+         }
+     }
+ 
+-    // check for DirectX Version first.....
+-    LPDIRECTDRAW pDDraw = NULL;
+-    HRESULT hr = DirectDrawCreate(NULL, &pDDraw, NULL);
+-    if (hr != DD_OK)
+-    {
+-        AfxMessageBox("DirectDraw isn't Installed\nPlease Re-install \nPress OK to Terminate this application.");
+-        return FALSE;
+-    }
+-
+-    LPDIRECTDRAW4 pDDraw4 = NULL;
+-    hr = pDDraw->QueryInterface(IID_IDirectDraw4, (LPVOID *) & pDDraw4);
+-    if (hr != DD_OK)
+-    {
+-        pDDraw->Release();
+-        AfxMessageBox("DirectX 6 isn't Installed\nPlease Re-install \nPress OK to Terminate this application.");
+-        return FALSE;
+-    }
+-    else
+-    {
+-        pDDraw->Release();
+-        pDDraw4->Release();
+-    }
++    // (port) DirectX version check removed: the port does not use DirectX.
+ 
+     // see if there is a *.cfg file..... if not run the config program
+     CFileFind   file;
+     if(file.FindFile("SP2.cfg"))
+         return TRUE;
+ 
+-    BOOL bSuccess;
+-    STARTUPINFO         startInfo;
+-    PROCESS_INFORMATION processInfo;
+-
+-    ZeroMemory(&startInfo, sizeof(startInfo));
+-    startInfo.cb = sizeof(startInfo);
+-
+-    bSuccess = CreateProcess(NULL,"SP2Config.exe /AUTO",NULL,NULL,FALSE,NULL,NULL,NULL,&startInfo, &processInfo);
+-    // if successful detach the process
+-    if(bSuccess)
+-    {
+-        CloseHandle(processInfo.hThread);
+-
+-        // give the config utility 60 seconds... then continue
+-        DWORD dwStatus = WaitForSingleObject(processInfo.hProcess, 60000);
+-        if(dwStatus == WAIT_TIMEOUT)
+-        {
+-            CloseHandle(processInfo.hProcess);
+-            return FALSE;
+-        }
+-        CloseHandle(processInfo.hProcess);
+-    }
+-
++    // (port) SP2Config.exe is not available; the shipped SP2.cfg on the disc is used.
+     return TRUE;
+ }
+ 
+@@ -694,263 +651,7 @@
+ 
+ BOOL CTH2App::PrintScreenShot()
+ {
+-    TRACE("Printing screen shot to printer\n");
+-
+-    // now get the DC from the primary and do the blt to the printer DC
+-    HDC hdc = NULL;
+-    HDC hdcMem = NULL;
+-    HDC hdcPrinter = NULL;
+-    CRect printRect(0, 0, 0, 0);
+-    HBITMAP hOldBitmap = NULL;
+-    HBITMAP hBitmap = NULL;
+-    SSurface* pSurface = NULL;
+-    BOOL bResult = TRUE;
+-    int xPageRes = 0, yPageRes = 0;
+-    HANDLE hPrinter;
+-    BOOL bSuccess = TRUE;
+-
+-    unsigned char *pPrinterOld=NULL;
+-    
+-    CRect bltRect;
+-    if(g_Graphics.IsFullScreen())
+-        bltRect.SetRect(0, 0, g_iWindowResX, g_iWindowResY);
+-    else
+-        AfxGetMainWnd()->GetWindowRect(&bltRect);
+-
+-    // for some crazy reason you have to construct an array of at least
+-    // 3 PRINTER_INFO_5 structures for this to work...... another reason
+-    // why my dog should be working at microsoft...... he wouldn't dream
+-    // of writing such shoddy code..... see Programming Windows 95
+-    // page 790 for more information......
+-    PRINTER_INFO_5  pInfo[3];
+-    DWORD   dwNeeded = 0, dwReturned = 0;
+-    DOCINFO docInfo;
+-    ZeroMemory(&docInfo, sizeof(docInfo));
+-    docInfo.cbSize = sizeof(docInfo);
+-    docInfo.lpszDocName = "SP2 Screen Shot";
+-
+-    // enumerate the default printer - if none is available simply return
+-    if(!EnumPrinters(PRINTER_ENUM_DEFAULT, NULL, 5, (LPBYTE)&pInfo,
+-        sizeof(pInfo), &dwNeeded, &dwReturned))
+-    {
+-        TRACE("Unable to enumerate default printer\n");
+-        goto FAILURE;
+-    }
+-
+-    // let's try and set some printer attributes
+-    // first open the printer
+-//    unsigned char *pPrinterOld;
+-//    pPrinterOld = NULL;
+-
+-    bSuccess = OpenPrinter(pInfo[0].pPrinterName, &hPrinter, NULL);
+-    if(bSuccess && hPrinter)
+-    {
+-        unsigned char *pPrinter = NULL;
+-        unsigned long temp = 1;
+-        GetPrinter(hPrinter, 2, pPrinter, 0, &temp);
+-
+-		// XXX
+-		if(temp < sizeof(PRINTER_INFO_2))
+-			temp = sizeof(PRINTER_INFO_2);
+-
+-        pPrinter = new unsigned char[temp];
+-        pPrinterOld = new unsigned char[temp];
+-
+-		PRINTER_INFO_2* pPINFO2;
+-        if(GetPrinter(hPrinter, 2, pPrinter, temp, &temp))
+-        {
+-            CopyMemory(pPrinterOld, pPrinter, temp);
+-
+-			pPINFO2 = ((PRINTER_INFO_2*)pPrinter);
+-
+-            /*((PRINTER_INFO_2*)pPrinter)->pDevMode->dmPrintQuality = DMRES_LOW;
+-            ((PRINTER_INFO_2*)pPrinter)->pDevMode->dmDitherType = DMDITHER_COARSE;
+-            ((PRINTER_INFO_2*)pPrinter)->pDevMode->dmOrientation = DMORIENT_LANDSCAPE ;*/
+-
+-            pPINFO2->pDevMode->dmPrintQuality = DMRES_LOW;
+-            pPINFO2->pDevMode->dmDitherType = DMDITHER_COARSE;
+-            pPINFO2->pDevMode->dmOrientation = DMORIENT_LANDSCAPE;
+-
+-            SetPrinter(hPrinter, 2, pPrinter,0);
+-        }
+-        delete pPrinter;
+-    }
+-    else
+-    {
+-        TRACE("Unable to open printer\n");
+-        goto FAILURE;
+-    }
+-
+-    hdcPrinter = CreateDC(NULL, pInfo[0].pPrinterName, NULL, NULL);
+-    if(!hdcPrinter)
+-    {
+-        TRACE("Could not create DC for printer.\n");
+-        goto FAILURE;
+-    }
+-
+-    // Next we should check to make sure that the printer supports the raster
+-    // operation we will be doing in printing out this screen shot......
+-    int iResult;
+-    iResult = GetDeviceCaps(hdcPrinter, RASTERCAPS);
+-    if(!(iResult & RC_BITBLT))
+-    {
+-        TRACE("The printer does not support the desired operations... tsk tks\n");
+-        goto FAILURE;
+-    }
+-
+-    SaveDC(hdcPrinter);
+-    SetMapMode(hdcPrinter, MM_TEXT);
+-    //SetWindowExtEx(hdcPrinter, bltRect.Width(), bltRect.Height(), NULL);
+-    // trace out other info we are interested in
+-    xPageRes = GetDeviceCaps(hdcPrinter, HORZRES);
+-    yPageRes = GetDeviceCaps(hdcPrinter, VERTRES);
+-    TRACE("Horizontal resolution is %d\n", xPageRes);
+-    TRACE("Vertical resolution is %d\n", yPageRes);
+-    TRACE("Horizontal size is %d\n", GetDeviceCaps(hdcPrinter, HORZSIZE));
+-    TRACE("Vertical size is %d\n", GetDeviceCaps(hdcPrinter, VERTSIZE));
+-    TRACE("LogicalPixels X is %d\n", GetDeviceCaps(hdcPrinter, LOGPIXELSX));
+-    TRACE("LogicalPixels Y is %d\n", GetDeviceCaps(hdcPrinter, LOGPIXELSY));
+-
+-    // now calculate the print rectangle.....
+-    if(xPageRes == 0 || yPageRes == 0)
+-    {
+-        TRACE("Could not retrieve valid resolution information for the printer\n");
+-        RestoreDC(hdcPrinter, -1);
+-        goto FAILURE;
+-    }
+-    printRect.right = (bltRect.Width()*GetDeviceCaps(hdcPrinter, LOGPIXELSX))/150;// * 4;//bltRect.Width()*(xPageRes / bltRect.Width());
+-    printRect.bottom = (bltRect.Height()*GetDeviceCaps(hdcPrinter, LOGPIXELSY))/150;// * 4;//bltRect.Height()*(xPageRes / bltRect.Width());
+-    TRACE("Print Rect width is %d and height is %d\n", printRect.Width(),
+-        printRect.Height());
+-
+-    pSurface = g_Graphics.GetPrimarySurface();
+-    if(!pSurface)
+-    {
+-        TRACE("Unable to retrieve primary surface\n");
+-        RestoreDC(hdcPrinter, -1);
+-        return FALSE;
+-    }
+-
+-    // lets grab the dc from the primary surface
+-    bResult = pSurface->GetDC(&hdc);
+-    if(!bResult)
+-    {
+-        TRACE("Unabe to create DC for primary surface\n");
+-        RestoreDC(hdcPrinter, -1);
+-        DeleteDC(hdcPrinter);
+-        return FALSE;
+-    }
+-
+-    // create a compatible memory device context
+-    hdcMem = CreateCompatibleDC(hdc);
+-    if(!hdcMem)
+-    {
+-        pSurface->ReleaseDC(hdc);
+-        TRACE("[CTH2App::PrintScreenShot] : Unable to create DC\n");
+-        RestoreDC(hdcPrinter, -1);
+-        DeleteDC(hdcPrinter);
+-        return FALSE;
+-    }
+-
+-    // create a compatible bitmap with the primary surface's DC
+-    hBitmap = CreateCompatibleBitmap(hdc, printRect.Width(),
+-        printRect.Height());
+-    if(!hBitmap)
+-    {
+-        pSurface->ReleaseDC(hdc);
+-        TRACE("[CTH2App::PrintScreenShot] : Unable to create bitmap\n");
+-        RestoreDC(hdcPrinter, -1);
+-        DeleteDC(hdcPrinter);
+-        return FALSE;
+-    }
+-
+-    // now select the bitmap into the device context
+-    hOldBitmap = (HBITMAP)SelectObject(hdcMem, hBitmap);
+-
+-    // now blit the primary bitmap image data to the memory DC
+-    //SetStretchBltMode(hdcMem, HALFTONE);
+-    StretchBlt(hdcMem, 0, 0, printRect.Width(), printRect.Height(),
+-        hdc, bltRect.left, bltRect.top, bltRect.Width(), bltRect.Height(), SRCCOPY);
+-
+-    if(!bResult)
+-        TRACE("Blts failed\n");
+-
+-    // make sure to release the DC to the primary surface
+-    bResult = pSurface->ReleaseDC(hdc);
+-
+-    // now start the printing
+-    iResult = StartDoc(hdcPrinter, &docInfo);
+-    if(iResult < 1)
+-    {
+-        TRACE("Unable to start the document\n");
+-        DeleteDC(hdcPrinter);
+-        DeleteDC(hdcMem);
+-        DeleteObject(hBitmap);
+-
+-        return FALSE;
+-    }
+-
+-    TRACE("Starting page\n");
+-    iResult = StartPage(hdcPrinter);
+-    if(iResult > 0)
+-    {
+-        //bResult = BitBlt(hdcPrinter, 0, 0, printRect.Width(), printRect.Height(),
+-            //hdcMem, 0, 0, SRCCOPY);
+-        SetStretchBltMode(hdcMem, HALFTONE);
+-        SetStretchBltMode(hdcPrinter, HALFTONE);
+-        bResult = StretchBlt(hdcPrinter, 0, 0, printRect.Width(),
+-            printRect.Height(), hdcMem, 0, 0,
+-            printRect.Width(), printRect.Height(), SRCCOPY);
+-        iResult = EndPage(hdcPrinter);
+-        if(iResult > 0)
+-        {
+-            EndDoc(hdcPrinter);
+-        }
+-    }
+-    else
+-    {
+-        TRACE("Unable to start page\n");
+-    }
+-    if(pPrinterOld)
+-    {
+-        SetPrinter(hPrinter, 2, pPrinterOld,0);
+-        delete [] pPrinterOld;
+-        pPrinterOld = NULL;
+-        ClosePrinter(hPrinter);
+-    }
+-
+-    RestoreDC(hdcPrinter, -1);
+-
+-    DeleteDC(hdcPrinter);
+-    DeleteDC(hdcMem);
+-    DeleteObject(hBitmap);
+-
+-    return TRUE;
+-
+-FAILURE:
+-    if(pPrinterOld)
+-    {
+-        SetPrinter(hPrinter, 2, pPrinterOld,0);
+-        delete [] pPrinterOld;
+-        pPrinterOld = NULL;
+-        ClosePrinter(hPrinter);
+-    }
+-    if(hdcPrinter)
+-    {
+-        RestoreDC(hdcPrinter, -1);
+-        DeleteDC(hdcPrinter);
+-        hdcPrinter = NULL;
+-    }
+-    if(hdcMem)
+-    {
+-        DeleteDC(hdcMem);
+-        hdcMem = NULL;
+-    }
+-    if(hBitmap)
+-    {
+-        DeleteObject(hBitmap);
+-        hBitmap = NULL;
+-    }
++    // (port) printing is not supported
+     return FALSE;
+ }
+ 

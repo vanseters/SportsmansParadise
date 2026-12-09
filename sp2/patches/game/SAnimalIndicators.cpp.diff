@@ -1,0 +1,11 @@
+--- a/SAnimalIndicators.cpp
++++ b/SAnimalIndicators.cpp
+@@ -2,7 +2,7 @@
+ //
+ //////////////////////////////////////////////////////////////////////
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ #include "SAnimalIndicators.h"
+ #include "SPlayer.h"

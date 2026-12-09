@@ -1,0 +1,13 @@
+--- a/STexture.h
++++ b/STexture.h
+@@ -19,8 +19,8 @@
+ #pragma once
+ #endif // _MSC_VER >= 1000
+ 
+-#include "SResource.h"
+-#include "sdxdraw.h"
++#include "sresource.h"
++#include "SDXDraw.h"
+ 
+ ///////////////////////////////////////////////////////////
+ // Texture based defines

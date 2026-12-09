@@ -1,0 +1,11 @@
+--- a/SProjectile.cpp
++++ b/SProjectile.cpp
+@@ -10,7 +10,7 @@
+ // Purpose:		Defines a basic weapon projectile
+ //****************************************************************************
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ 
+ #include "TH2.h"
+ 

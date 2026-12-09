@@ -1,0 +1,20 @@
+--- a/SGameServer.cpp
++++ b/SGameServer.cpp
+@@ -19,7 +19,7 @@
+ //
+ //****************************************************************************
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "SParser.h"
+ #include "SRaster.h"
+ #include "SD3D6Parser.h"
+@@ -42,7 +42,7 @@
+ #include "SProjectile.h"
+ #include "SSkeetLauncher.h"
+ #include "SAnimal.h"
+-#include "SMound.h"
++#include "smound.h"
+ 
+ 
+ extern SHunterList g_HunterList;	// Declared in SChooseHunterScreen.cpp

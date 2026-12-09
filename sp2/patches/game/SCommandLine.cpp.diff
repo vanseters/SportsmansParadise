@@ -1,0 +1,11 @@
+--- a/SCommandLine.cpp
++++ b/SCommandLine.cpp
+@@ -1,7 +1,7 @@
+ // SCommandLine.cpp : implementation file
+ //
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ #include "SCommandLine.h"
+ 

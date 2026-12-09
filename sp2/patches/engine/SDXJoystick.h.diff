@@ -1,0 +1,25 @@
+--- a/SDXJoystick.h
++++ b/SDXJoystick.h
+@@ -129,19 +129,19 @@
+ 	{	
+ 		if( m_bPlaying )	Stop();
+ 		m_bPlaying = TRUE;
+-		m_pDIEffect->Start(1, 0);  
++		/* force feedback not supported */  
+ 	}
+ 
+ 	inline void Stop()
+ 	{  
+-		m_pDIEffect->Stop();  
++		/* force feedback not supported */  
+ 		m_bPlaying = FALSE;
+ 	}
+ 
+ 
+ 	bool SetParameters(int changed_params)
+ 	{
+-		HRESULT hr = m_pDIEffect->SetParameters(&m_Effect,  changed_params);
++		HRESULT hr = S_OK; (void)changed_params; // force feedback not supported
+ 		if FAILED(hr)
+ 		{
+ 			// error reporting goes here

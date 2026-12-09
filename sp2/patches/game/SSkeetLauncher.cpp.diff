@@ -1,0 +1,22 @@
+--- a/SSkeetLauncher.cpp
++++ b/SSkeetLauncher.cpp
+@@ -2,8 +2,8 @@
+ //
+ //////////////////////////////////////////////////////////////////////
+ 
+-#include "stdafx.h"
+-#include "th2.h"
++#include "StdAfx.h"
++#include "TH2.h"
+ 
+ #include "SSkeetLauncher.h"
+ #include "SPlayer.h"
+@@ -16,7 +16,7 @@
+ #include "SGameServer.h"
+ #include "SInput.h"
+ #include "SSoundObj.h"
+-#include "misc.h"
++#include "Misc.h"
+ 
+ #ifdef _DEBUG
+ #undef THIS_FILE

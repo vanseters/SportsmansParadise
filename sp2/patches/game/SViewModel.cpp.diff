@@ -1,0 +1,11 @@
+--- a/SViewModel.cpp
++++ b/SViewModel.cpp
+@@ -2,7 +2,7 @@
+ //
+ //////////////////////////////////////////////////////////////////////
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "SViewModel.h"
+ #include "SPlayer.h"
+ #include "SParser.h"

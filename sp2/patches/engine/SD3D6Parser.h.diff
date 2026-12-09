@@ -1,0 +1,11 @@
+--- a/SD3D6Parser.h
++++ b/SD3D6Parser.h
+@@ -25,7 +25,7 @@
+ #include "SModel.h"
+ #include "STexture.h"
+ #include "SSMObject.h"
+-#include "SMapUpland.h"
++#include "smapupland.h"
+ #include <afxtempl.h>
+ #include <limits.h>
+ #include <float.h>

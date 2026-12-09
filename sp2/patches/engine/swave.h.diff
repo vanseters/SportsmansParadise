@@ -1,0 +1,11 @@
+--- a/swave.h
++++ b/swave.h
+@@ -15,7 +15,7 @@
+ #define _SWAVE_H_
+ 
+ #include "mmsystem.h"
+-#include "SResource.h"
++#include "sresource.h"
+ 
+ class SResourceVisitor;
+ 

@@ -1,0 +1,222 @@
+--- a/svector.h
++++ b/svector.h
+@@ -156,9 +156,9 @@
+ 	inline void SetX(double x)                      { m_xPos = x; }
+ 	inline void SetY(double y)                      { m_yPos = y; }
+ 	inline void SetZ(double z)                      { m_zPos = z; }
+-    	inline double GetX(void)                        { return m_xPos; }
+-	inline double GetY(void)                        { return m_yPos; }
+-	inline double GetZ(void)                        { return m_zPos; }
++    	inline double GetX(void) const                        { return m_xPos; }
++	inline double GetY(void) const                        { return m_yPos; }
++	inline double GetZ(void) const                        { return m_zPos; }
+     	inline double& XPos(void)                       { return m_xPos; }
+ 	inline double& YPos(void)                       { return m_yPos; }
+ 	inline double& ZPos(void)                       { return m_zPos; }
+@@ -369,7 +369,7 @@
+     // 6/23/98 DLE - Added the following functions
+ 
+     // Function section:
+-    inline int SVector::operator == ( SVector &V )
++    inline int operator == ( const SVector &V )
+       {
+       int RValue = 0;
+       if ( V.m_xPos == m_xPos )
+@@ -380,7 +380,7 @@
+       }
+ 
+     // The inequality operator:
+-    inline int SVector::operator != ( SVector &V )
++    inline int operator != ( const SVector &V )
+       {
+       int RValue = 0;
+       if ( ( V.m_xPos != m_xPos ) || ( V.m_yPos != m_yPos ) || ( V.m_zPos != m_zPos ) )
+@@ -388,7 +388,7 @@
+       return RValue;
+       }
+     // The subtraction operator:
+-    inline SVector SVector::operator - ( SVector &V )
++    inline SVector operator - ( const SVector &V )
+       {
+       SVector Temp;
+       Temp.m_xPos = m_xPos - V.m_xPos;
+@@ -397,7 +397,7 @@
+       return Temp;
+       }
+     // The addition operator:  
+-    inline SVector SVector::operator + ( SVector &V )
++    inline SVector operator + ( const SVector &V )
+       {
+       SVector Temp;
+       Temp.m_xPos = m_xPos + V.m_xPos;
+@@ -406,7 +406,7 @@
+       return Temp;
+       }
+     // The multiplication operator:  
+-    inline SVector SVector::operator * ( SVector &V )
++    inline SVector operator * ( SVector &V )  // non-const on purpose: rvalue args select the dot product, as with MSVC
+       {
+       SVector Temp;
+       Temp.m_xPos = m_xPos * V.m_xPos;
+@@ -415,7 +415,7 @@
+       return Temp;
+       }
+     // The division operator:  
+-    inline SVector SVector::operator / ( SVector &V )
++    inline SVector operator / ( const SVector &V )
+       {
+       SVector Temp;
+       Temp.m_xPos = m_xPos / V.m_xPos;
+@@ -424,7 +424,7 @@
+       return Temp;
+       }
+     // The subtraction/assignment operator:  
+-    inline SVector &SVector::operator -= ( SVector &V )
++    inline SVector &operator -= ( SVector &V )
+       {
+       m_xPos -= V.m_xPos;
+       m_yPos -= V.m_yPos;
+@@ -432,7 +432,7 @@
+       return *this;
+       }
+     // The addition/assignment operator:  
+-    inline SVector &SVector::operator += ( SVector &V )
++    inline SVector &operator += ( SVector &V )
+       {
+       m_xPos += V.m_xPos;
+       m_yPos += V.m_yPos;
+@@ -440,7 +440,7 @@
+       return *this;
+       }
+     // The multiplication/assignment operator:  
+-    inline SVector &SVector::operator *= ( SVector &V )
++    inline SVector &operator *= ( const SVector &V )
+       {
+       m_xPos *= V.m_xPos;
+       m_yPos *= V.m_yPos;
+@@ -448,7 +448,7 @@
+       return *this;
+       }
+     // The division/assignment operator:  
+-    inline SVector &SVector::operator /= ( SVector &V )
++    inline SVector &operator /= ( const SVector &V )
+       {
+       m_xPos /= V.m_xPos;
+       m_yPos /= V.m_yPos;
+@@ -456,7 +456,7 @@
+       return *this;
+       }
+     // Subtraction operator:
+-    inline SVector SVector::operator - ( double V )
++    inline SVector operator - ( double V )
+       {
+       SVector Temp;
+       Temp.m_xPos = m_xPos - V;
+@@ -465,7 +465,7 @@
+       return Temp;
+       }
+     // The addition operator:  
+-    inline SVector SVector::operator + ( double V )
++    inline SVector operator + ( double V )
+       {
+       SVector Temp;
+       Temp.m_xPos = m_xPos + V;
+@@ -474,7 +474,7 @@
+       return Temp;
+       }
+     // The multiplication operator:  
+-    inline SVector SVector::operator * ( double V )
++    inline SVector operator * ( double V )
+       {
+       SVector Temp;
+       Temp.m_xPos = m_xPos * V;
+@@ -483,7 +483,7 @@
+       return Temp;
+       }
+     // The division operator:  
+-    inline SVector SVector::operator / ( double V )
++    inline SVector operator / ( double V )
+       {
+       SVector Temp;
+       Temp.m_xPos = m_xPos / V;
+@@ -492,7 +492,7 @@
+       return Temp;
+       }
+     // The subtraction/assignment operator:  
+-    inline SVector &SVector::operator -= ( double V )
++    inline SVector &operator -= ( double V )
+       {
+       m_xPos -= V;
+       m_yPos -= V;
+@@ -500,7 +500,7 @@
+       return *this;
+       }
+     // The addition/assignment operator:  
+-    inline SVector &SVector::operator += ( double V )
++    inline SVector &operator += ( double V )
+       {
+       m_xPos += V;
+       m_yPos += V;
+@@ -508,7 +508,7 @@
+       return *this;
+       }
+     // The multiplication/assignment operator:  
+-    inline SVector &SVector::operator *= ( double V )
++    inline SVector &operator *= ( double V )
+       {
+       m_xPos *= V;
+       m_yPos *= V;
+@@ -516,7 +516,7 @@
+       return *this;
+       }
+     // The division/assignment operator:  
+-    inline SVector &SVector::operator /= ( double V )
++    inline SVector &operator /= ( double V )
+       {
+       m_xPos /= V;
+       m_yPos /= V;
+@@ -527,15 +527,15 @@
+     // Serialization
+     virtual void Serialize(CArchive& archive);
+ 
+-    inline double Mag ()
++    inline double Mag () const
+     {
+         return sqrt ( m_xPos * m_xPos + m_yPos * m_yPos + m_zPos * m_zPos );
+     }
+-    inline double Dot ( SVector &V )
++    inline double Dot ( const SVector &V )
+     {
+         return ( m_xPos * V.m_xPos + m_yPos * V.m_yPos + m_zPos * V.m_zPos );
+     }
+-    inline double DotNonUnit ( SVector &V )
++    inline double DotNonUnit ( const SVector &V )
+     {
+         double dResult = ( m_xPos * V.m_xPos +
+                            m_yPos * V.m_yPos +
+@@ -547,16 +547,16 @@
+     // Utility Routines
+     // ----------------
+     // ProjectCoord: Creates a coordinate given a base origin, zero based offset, and facing vectors
+-    SVector ProjectCoord(SVector& Origin, SVector& BaseOffset, SVector& Forward, SVector& Right);
++    SVector ProjectCoord(const SVector& Origin, const SVector& BaseOffset, const SVector& Forward, const SVector& Right);
+     // Format: Returns a formated string "[%i %i %i]"
+-    CString Format(void);    
+-  	SVector GetAngles(void); // Returns 2 angles from a 3D vector (Pitch and Yaw in x, and y position)
+-  	SVector GetNaturalAngles(void); // Returns 2 angles from a 3D vector not normalized to be relative to zero pitch
+-    SVector GetVectorFromAngles(void); // Returns a normal vector from 2 angles (pitch and yaw in x, and y)
+-    void    Rotate(SVector& vAngles);   // Rotates by Pitch and Yaw
+-    void    RotateTo(SVector& vAngles); // Rotates to given Pitch and Yaw
+-    void    RelativeRotate(SVector& vAngles); // Rotates using angles only
+-	void	RotateToward(SVector& vTargetOrientation, double dDegRate, double dTimeScale); // Turns a vector
++    CString Format(void) const;    
++  	SVector GetAngles(void) const; // Returns 2 angles from a 3D vector (Pitch and Yaw in x, and y position)
++  	SVector GetNaturalAngles(void) const; // Returns 2 angles from a 3D vector not normalized to be relative to zero pitch
++    SVector GetVectorFromAngles(void) const; // Returns a normal vector from 2 angles (pitch and yaw in x, and y)
++    void    Rotate(const SVector& vAngles);   // Rotates by Pitch and Yaw
++    void    RotateTo(const SVector& vAngles); // Rotates to given Pitch and Yaw
++    void    RelativeRotate(const SVector& vAngles); // Rotates using angles only
++	void	RotateToward(const SVector& vTargetOrientation, double dDegRate, double dTimeScale); // Turns a vector
+     void    NormalizeAngles(void);     // Forces from 0 to 360
+     void    DegreesToRadians(void);     // Degrees to radians
+     void    RadiansToDegrees(void);     // Radians to degrees

@@ -1,0 +1,11 @@
+--- a/SGPS.h
++++ b/SGPS.h
+@@ -17,7 +17,7 @@
+ //#include "SInventoryItem.h"
+ #include "SFont.h"
+ //#include "STamagotchi.h"
+-#include "SVector.h"
++#include "svector.h"
+ #include "SGPSModel.h"
+ 
+ //class SDial;

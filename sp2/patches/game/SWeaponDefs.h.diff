@@ -1,0 +1,11 @@
+--- a/SWeaponDefs.h
++++ b/SWeaponDefs.h
+@@ -16,7 +16,7 @@
+ 
+ //********************************************************************************
+ 
+-#include "Resource.h"
++#include "resource.h"
+ #include "SHunterInfo.h"
+ #include "SProjectileDefs.h"
+ 

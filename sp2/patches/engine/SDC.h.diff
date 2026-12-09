@@ -1,0 +1,16 @@
+--- a/SDC.h
++++ b/SDC.h
+@@ -30,10 +30,10 @@
+ 	virtual void FrameRect( CRect* r, CBrush *b ) {}
+ 	virtual void Rectangle( CRect* r, CBrush *b = NULL ) {}
+ 	virtual void InvertRect( CRect* r ) {}
+-	virtual void TextOut( int x, int y, CString& str, int len ) {}
++	virtual void TextOut( int x, int y, const CString& str, int len ) {}
+     virtual UINT SetTextAlign( UINT nFlags ) { return 0; }
+-	virtual void DrawText(CString& str, CRect& rect, UINT uiFormat) {}
+-	virtual BOOL GetTextExtent( CString& str, CSize& sz ) { sz = CSize(0,0); return TRUE; }
++	virtual void DrawText(const CString& str, const CRect& rect, UINT uiFormat) {}
++	virtual BOOL GetTextExtent( const CString& str, CSize& sz ) { sz = CSize(0,0); return TRUE; }
+ 	virtual BOOL Draw(CRect* pDestRect, SResource* pResource,
+ 		CRect* pSrcRect = NULL, DWORD dwFlags = 0) { return TRUE;}
+ 	virtual CFont *SelectFont( CFont *newFont );

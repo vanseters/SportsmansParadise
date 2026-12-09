@@ -1,0 +1,56 @@
+--- a/SSurfaceDC.cpp
++++ b/SSurfaceDC.cpp
+@@ -11,13 +11,13 @@
+ //
+ // ============================================================================
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "MainFrm.h"
+ #include "TH2.h"
+ #include "SParser.h"
+-#include "sgraphics.h"
+-#include "sscreenmanager.h"
+-#include "sdxDriverDialog.h"
++#include "SGraphics.h"
++#include "SScreenManager.h"
++#include "SDXDriverDialog.h"
+ #include "SSurfaceDC.h"
+ #include "SFont.h"
+ 
+@@ -125,7 +125,7 @@
+ 
+ }
+ 
+-void SSurfaceDC::TextOut( int x, int y, CString& str, int len )
++void SSurfaceDC::TextOut( int x, int y, const CString& str, int len )
+ {
+     if(!m_pSurface)
+         return;
+@@ -154,7 +154,7 @@
+ 
+ }
+ 
+-void SSurfaceDC::DrawText(CString& str, CRect& rect, UINT uiFormat)
++void SSurfaceDC::DrawText(const CString& str, const CRect& rect, UINT uiFormat)
+ {
+     if(!m_pSurface)
+         return;
+@@ -172,7 +172,7 @@
+         HGDIOBJ obj;
+         if (m_pCurrentFont)
+             obj = ::SelectObject( hdc, *m_pCurrentFont );
+-        ::DrawText(hdc, (LPCTSTR)str, -1, rect, uiFormat);
++        ::DrawText(hdc, (LPCTSTR)str, -1, const_cast<CRect&>(rect), uiFormat);
+         if (m_pCurrentFont)
+             ::SelectObject( hdc, obj );
+ 
+@@ -180,7 +180,7 @@
+     }
+ }
+ 
+-BOOL SSurfaceDC::GetTextExtent( CString& str, CSize& sz )
++BOOL SSurfaceDC::GetTextExtent( const CString& str, CSize& sz )
+ {
+     BOOL bResult = FALSE;
+ 

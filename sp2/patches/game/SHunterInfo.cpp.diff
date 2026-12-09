@@ -1,0 +1,60 @@
+--- a/SHunterInfo.cpp
++++ b/SHunterInfo.cpp
+@@ -11,10 +11,10 @@
+ //
+ //****************************************************************************
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ 
+-#include "SMapUpland.h"
++#include "smapupland.h"
+ #include "SHunterInfo.h"
+ #include "SWeaponDefs.h"
+ #include "Misc.h"
+@@ -46,7 +46,7 @@
+ 
+ //////////////////
+ 
+-extern int _get_MapType( CString& );	// => SChooseLocation.cpp
++extern int _get_MapType( const CString& );	// => SChooseLocation.cpp
+ 
+ /////////////////
+ 
+@@ -156,7 +156,7 @@
+ 	m_sLastMapName = "";
+ 	m_iLastMapType = 0;
+ 
+-	for(int i = 0; i < NUM_WEAPONS; i++)
++	int i; for (i = 0; i < NUM_WEAPONS; i++)
+ 		if(g_WeaponInfo[i].bActive)
+ 			{ m_iLastWeapon = i; break; }
+ 
+@@ -295,7 +295,7 @@
+ 		ar << m_iLastWeapon;
+ 		ar << m_iLastScope;
+ 
+-		for(int i = 0; i < NUM_INV_SLOTS; i++)
++		int i; for (i = 0; i < NUM_INV_SLOTS; i++)
+ 			ar << m_iLastEquipment[i];
+ 
+ 		// Sighting info
+@@ -324,7 +324,7 @@
+ 		ar >> m_iLastWeapon;
+ 		ar >> m_iLastScope;
+ 
+-		for(int i = 0; i < NUM_INV_SLOTS; i++)
++		int i; for (i = 0; i < NUM_INV_SLOTS; i++)
+ 			ar >> m_iLastEquipment[i];
+ 
+ 		// Sighting info
+@@ -418,7 +418,7 @@
+ /////////////////////////////////////////////////////////////////////////////////////////
+ 
+ 
+-bool _Get_MapTagValue( CString& _sTagValue, CString& sTag, CString& sMapFileName ) 
++bool _Get_MapTagValue( CString& _sTagValue, const CString& sTag, const CString& sMapFileName ) 
+ {
+ 	CFile			*fp = NULL;
+ 	SMapUpland		*Map = NULL;

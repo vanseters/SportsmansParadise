@@ -1,0 +1,11 @@
+--- a/SCommandHist.cpp
++++ b/SCommandHist.cpp
+@@ -1,7 +1,7 @@
+ // SCommandHist.cpp : implementation file
+ //
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ #include "SCommandHist.h"
+ #include "SCommandWnd.h"

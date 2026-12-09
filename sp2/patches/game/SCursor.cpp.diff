@@ -1,0 +1,11 @@
+--- a/SCursor.cpp
++++ b/SCursor.cpp
+@@ -11,7 +11,7 @@
+ //
+ // ============================================================================
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "sgraphicslib.h"
+ #include "SResourceVisitor.h"
+ #include "SCursor.h"

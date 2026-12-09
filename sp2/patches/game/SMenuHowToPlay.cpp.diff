@@ -1,0 +1,13 @@
+--- a/SMenuHowToPlay.cpp
++++ b/SMenuHowToPlay.cpp
+@@ -5,8 +5,8 @@
+ //=============================
+ 
+ 
+-#include "stdafx.h"
+-#include "SDIB.h"
++#include "StdAfx.h"
++#include "sdib.h"
+ #include "SGraphics.h"
+ #include "SSoundObj.h"
+ #include "SInterface.h"

@@ -1,0 +1,11 @@
+--- a/SAppState.cpp
++++ b/SAppState.cpp
+@@ -1,7 +1,7 @@
+ // SAppState.cpp: implementation of the SAppState class.
+ //
+ //////////////////////////////////////////////////////////////////////
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ #include "SAppState.h"
+ 

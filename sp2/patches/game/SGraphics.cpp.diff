@@ -1,0 +1,79 @@
+--- a/SGraphics.cpp
++++ b/SGraphics.cpp
+@@ -12,30 +12,30 @@
+ // ============================================================================
+ 
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "SLibraryIncs.h"
+-#include "SGraphicsLib.h"
++#include "sgraphicslib.h"
+ #include "SParser.h"
+ #include "SD3D6Parser.h"
+ #include "SD3D6Raster.h"
+ #include "SSCSParser.h"
+ #include "SSCSRaster.h"
+ #include "TH2.h"
+-#include "dhrend.h"
++#include "Dhrend.h"
+ #include "SGraphics.h"
+ #include "SCursorMonitor.h"
+ #include "SGameServer.h"
+ #include "SCursor.h"
+-#include "ssurfacedc.h"
+-#include "scatalog.h"
++#include "SSurfaceDC.h"
++#include "SCatalog.h"
+ #include "MainFrm.h"
+ #include "SInterface.h"
+ #include "ConfigData.h"
+-#include "sscreenmanager.h"
++#include "SScreenManager.h"
+ #include "SDXDriverDialog.h"
+ #include "SResourceFactory.h"
+ #include "SInput.h"
+-#include "misc.h"
++#include "Misc.h"
+ #include "MainFrm.h"
+ #include "SWeaponDefs.h"
+ 
+@@ -316,7 +316,8 @@
+ 		{
+ 			m_pSoftSurf = new DWORD[g_iWindowResX*g_iWindowResY];
+ 
+-			g_pParser = new SSCSParser();
++			// Port: there is a single renderer; the software (SCS) parser is not used.
++			g_pParser = new SD3D6Parser();
+ 
+ 			g_ParserConfig.dwSize = sizeof(SParserInitData);
+ 			g_ParserConfig.dwFlags = 0;
+@@ -1546,7 +1547,7 @@
+ 	return FALSE;
+ }
+ 
+-void SGraphics::SetGlobalFont(CString& sFontName)
++void SGraphics::SetGlobalFont(const CString& sFontName)
+ {
+ 	if (m_pGlobalFont)
+ 	{
+@@ -1580,7 +1581,8 @@
+ 
+ void SGraphics::ToggleDirect3D()
+ {
+-	m_bUseDirect3D ^= 1;
++	// Port: there is a single renderer, so there is nothing to toggle.
++	m_bUseDirect3D = TRUE;
+ 
+ 	SetMode();
+ }
+@@ -1813,7 +1815,8 @@
+ 
+ void SGraphics::SetRunStyle(BOOL hardware, BOOL fullscreen)
+ {
+-	m_bUseDirect3D = hardware;
++	// Port: there is a single (Direct3D-style) renderer, whatever was chosen.
++	m_bUseDirect3D = TRUE;
+ 	m_bFullScreen = fullscreen;
+ }
+ 

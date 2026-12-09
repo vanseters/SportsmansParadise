@@ -1,0 +1,11 @@
+--- a/sdxsoundbuffer.h
++++ b/sdxsoundbuffer.h
+@@ -17,7 +17,7 @@
+ 
+ //class SDXSound;
+ 
+-#include "SDXSound.h"
++#include "sdxsound.h"
+ 
+ class SDXSoundBuffer : public SWave  
+ {

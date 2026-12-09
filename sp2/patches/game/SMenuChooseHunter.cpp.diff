@@ -1,0 +1,57 @@
+--- a/SMenuChooseHunter.cpp
++++ b/SMenuChooseHunter.cpp
+@@ -5,10 +5,10 @@
+ //=============================
+ 
+ 
+-#include "stdafx.h"
+-#include "th2.h"
+-
+-#include "SDIB.h"
++#include "StdAfx.h"
++#include "TH2.h"
++
++#include "sdib.h"
+ #include "SGraphics.h"
+ #include "SSoundObj.h"
+ #include "SInterface.h"
+@@ -323,7 +323,7 @@
+ 				tempfloat = h->m_iHuntShotsFired > 0 ? double(nNumTrophies) / double(h->m_iHuntShotsFired) * 100 : 0;
+ 				sHuntAcc.Format("%d%%", int(tempfloat));
+ 			}
+-			l3.Format("Hunting Accuracy: %s", sHuntAcc);
++			l3.Format("Hunting Accuracy: %s", (LPCTSTR)sHuntAcc);
+ 
+ 			// Targets
+ 			if ( h->m_iTargetShotsFired > 0 )
+@@ -332,7 +332,7 @@
+ 				sTargetAcc.Format("%d%%", int(tempfloat));
+ 			}
+ 			l4.Format("Target Shots Fired: %d  Target Hits: %d",h->m_iTargetShotsFired, h->m_iTargetShotsHit);			
+-			l5.Format("Target Accuracy: %s", sTargetAcc);
++			l5.Format("Target Accuracy: %s", (LPCTSTR)sTargetAcc);
+ 
+ 			// Skeet
+ 			if ( h->m_iSkeetShotsFired > 0 || h->m_iSkeetsLaunched )
+@@ -341,7 +341,7 @@
+ 				sSkeetAcc.Format("%d%%", int(tempfloat));
+ 			}
+ 			l6.Format("Skeet Launched: %d  Shots Taken: %d", h->m_iSkeetsLaunched, h->m_iSkeetShotsFired);
+-			l7.Format("Skeet Hits: %d  Skeet Accuracy: %s", h->m_iSkeetHits, sSkeetAcc);			
++			l7.Format("Skeet Hits: %d  Skeet Accuracy: %s", h->m_iSkeetHits, (LPCTSTR)sSkeetAcc);			
+ 			// Trap
+ 			if ( h->m_iTrapShotsFired > 0 || h->m_iTrapsLaunched )
+ 			{
+@@ -349,9 +349,9 @@
+ 				sTrapAcc.Format("%d%%", int(tempfloat));
+ 			}
+ 			l8.Format("Trap Launched: %d  Shots Taken: %d", h->m_iTrapsLaunched, h->m_iTrapShotsFired);
+-			l9.Format("Trap Hits: %d  Trap Accuracy: %s", h->m_iTrapHits, sTrapAcc);			
+-
+-			l10.Format("Last Hunt: %s", h->m_sLastMapName );
++			l9.Format("Trap Hits: %d  Trap Accuracy: %s", h->m_iTrapHits, (LPCTSTR)sTrapAcc);			
++
++			l10.Format("Last Hunt: %s", (LPCTSTR)h->m_sLastMapName );
+ 		}
+ 	}
+ 

@@ -1,0 +1,11 @@
+--- a/SPlayerData.h
++++ b/SPlayerData.h
+@@ -10,7 +10,7 @@
+ #endif // _MSC_VER >= 1000
+ 
+ #include <afx.h>
+-#include "SVector.h"
++#include "svector.h"
+ //#include "SItemFactory.h"
+ 
+ class SPlayerData : public CObject  

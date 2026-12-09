@@ -1,0 +1,11 @@
+--- a/SInvMap.h
++++ b/SInvMap.h
+@@ -20,7 +20,7 @@
+ 
+ 
+ #include "SSprite.h"
+-#include "SVector.h"
++#include "svector.h"
+ 
+ ////////////////////////////
+ // Map Point object

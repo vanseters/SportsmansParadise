@@ -1,0 +1,11 @@
+--- a/SCommandDialog.cpp
++++ b/SCommandDialog.cpp
+@@ -2,7 +2,7 @@
+ //
+ //////////////////////////////////////////////////////////////////////
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "SGraphics.h"
+ #include "SCatalog.h"
+ #include "SCommandWnd.h"

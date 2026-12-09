@@ -1,0 +1,11 @@
+--- a/SScreenTargetRange.cpp
++++ b/SScreenTargetRange.cpp
+@@ -18,7 +18,7 @@
+ ////////////////////////////
+ 
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ 
+ #include "TH2.h"
+ 

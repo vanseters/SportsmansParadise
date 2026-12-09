@@ -1,0 +1,17 @@
+--- a/SActorManager.cpp
++++ b/SActorManager.cpp
+@@ -2,12 +2,12 @@
+ //
+ //////////////////////////////////////////////////////////////////////
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ 
+ 
+ #include "sresource.h"
+-#include "scatalog.h"
++#include "SCatalog.h"
+ #include "SLibraryIncs.h"
+ #include "SSoundObj.h"
+ #include "SGraphics.h"

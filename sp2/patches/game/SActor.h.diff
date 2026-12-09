@@ -1,0 +1,11 @@
+--- a/SActor.h
++++ b/SActor.h
+@@ -12,7 +12,7 @@
+ 
+ #include <afx.h>
+ 
+-#include "SVector.h"
++#include "svector.h"
+ #include "SParser.h"
+ #include "SSMObject.h"
+ 

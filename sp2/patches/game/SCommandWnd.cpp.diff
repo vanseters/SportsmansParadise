@@ -1,0 +1,124 @@
+--- a/SCommandWnd.cpp
++++ b/SCommandWnd.cpp
+@@ -11,10 +11,10 @@
+ //
+ // ============================================================================
+ 
+-#include "stdafx.h"
++#include "StdAfx.h"
+ #include "TH2.h"
+ #include "SCommandWnd.h"
+-#include "SSound.h"
++#include "ssound.h"
+ #include "SGraphics.h"
+ #include "SSoundObj.h"
+ #include "SGameServer.h"
+@@ -26,7 +26,7 @@
+ #include "ConfigData.h"
+ #include "SCursorMonitor.h"
+ #include "SInput.h"
+-#include "misc.h"
++#include "Misc.h"
+ #include "SScreenManager.h"
+ 
+ #ifdef _DEBUG
+@@ -371,9 +371,9 @@
+ 			{
+ 			TRACE("[SCommandWnd::DoPlayerCommand] : Orientation\n");
+ 			if (token = strtok(NULL, tokens))
+-				dPitch = strtod(token, '\0');
++				dPitch = strtod(token, NULL);
+ 			if (token = strtok(NULL, tokens))
+-				dYaw = strtod(token, '\0');
++				dYaw = strtod(token, NULL);
+ 			g_GameSvr.Actors().SetActorVector("player", SActor::VECTOR_ORIENTATION, dPitch, dYaw, dRoll, true);
+ 			}
+ 			break;
+@@ -381,9 +381,9 @@
+ 			{
+ 			TRACE("[SCommandWnd::DoPlayerCommand] : Rotate\n");
+ 			if (token = strtok(NULL, tokens))
+-				dPitch = strtod(token, '\0');
++				dPitch = strtod(token, NULL);
+ 			if (token = strtok(NULL, tokens))
+-				dYaw = strtod(token, '\0');
++				dYaw = strtod(token, NULL);
+ 			g_GameSvr.Actors().RotateActor("player", dPitch, dYaw, dRoll);
+ 			}
+ 			break;
+@@ -391,11 +391,11 @@
+ 			{
+ 			TRACE("[SCommandWnd::DoPlayerCommand] : Position\n");
+ 			if (token = strtok(NULL, tokens))
+-				dPitch = strtod(token, '\0');
++				dPitch = strtod(token, NULL);
+ 			if (token = strtok(NULL, tokens))
+-				dYaw = strtod(token, '\0');
++				dYaw = strtod(token, NULL);
+ 			if (token = strtok(NULL, tokens))
+-				dRoll = strtod(token, '\0');
++				dRoll = strtod(token, NULL);
+ 			g_GameSvr.Actors().SetActorVector("player", SActor::VECTOR_POSITION, dPitch, dYaw, dRoll, false); // Pitch yaw and roll are x, y, and z positions
+ 			}
+ 			break;
+@@ -494,7 +494,7 @@
+ 				TRACE("[SCommandWnd::DoCameraCommand] : FOV\n");
+ 				if (token = strtok(NULL, tokens))
+ 				{
+-					g_GameSvr.SetFOV(strtod(token, '\0'));
++					g_GameSvr.SetFOV(strtod(token, NULL));
+ 				}
+ 			}
+ 			break;
+@@ -557,11 +557,11 @@
+ 			if (actor = strtok(NULL, tokens))
+ 			{
+ 				if (token = strtok(NULL, tokens))
+-					dX = strtod(token, '\0');
+-				if (token = strtok(NULL, tokens))
+-					dY = strtod(token, '\0');
+-				if (token = strtok(NULL, tokens))
+-					dZ = strtod(token, '\0');
++					dX = strtod(token, NULL);
++				if (token = strtok(NULL, tokens))
++					dY = strtod(token, NULL);
++				if (token = strtok(NULL, tokens))
++					dZ = strtod(token, NULL);
+ 				if (token = strtok(NULL, tokens))
+ 				{
+ 					sTemp = token;
+@@ -604,11 +604,11 @@
+ 			if (actor = strtok(NULL, tokens))
+ 			{
+ 				if (token = strtok(NULL, tokens))
+-					dX = strtod(token, '\0');
+-				if (token = strtok(NULL, tokens))
+-					dY = strtod(token, '\0');
+-				if (token = strtok(NULL, tokens))
+-					dZ = strtod(token, '\0');
++					dX = strtod(token, NULL);
++				if (token = strtok(NULL, tokens))
++					dY = strtod(token, NULL);
++				if (token = strtok(NULL, tokens))
++					dZ = strtod(token, NULL);
+ 				g_GameSvr.Actors().RotateActor(actor, dX, dY, dZ);
+ 				TRACE("[SCommandWnd::DoActorCommand] : Rotated %s by [%f, %f, %f]\n", actor, dX, dY, dZ);
+ 			}
+@@ -671,7 +671,7 @@
+ 			break;
+ 		case CMD_ACTOR_TIMESCALE:
+ 			if (token = strtok(NULL, tokens))
+-				dTemp = strtod(token, '\0');
++				dTemp = strtod(token, NULL);
+ 			else
+ 				dTemp = 1.0;
+ //			SAnimal::SetTimeAcceleration((UINT) dTemp );
+@@ -694,7 +694,7 @@
+ 				sTemp = token;
+ 				if (token = strtok(NULL, tokens))
+ 				{
+-					dTemp = strtod(token, '\0');
++					dTemp = strtod(token, NULL);
+ 					g_GameSvr.CircleCamera( sTemp, dTemp );
+ 					TRACE("[SCommandWnd::DoActorCommand] : Circle Actor %s, %.2d\n", sTemp, dTemp );
+ 				}

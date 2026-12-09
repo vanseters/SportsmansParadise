@@ -1,0 +1,27 @@
+--- a/SInterface.h
++++ b/SInterface.h
+@@ -15,15 +15,15 @@
+ #define _SINTERFACE_H_
+ 
+ #include "base.h"
+-#include "swindow.h"
+-#include "sbutton.h"
+-#include "stextctrl.h"
+-#include "seditbox.h"
+-#include "sdialog.h"
+-#include "sscreen.h"
+-#include "slistbox.h"
+-#include "scombobox.h"
+-#include "sanimation.h"
++#include "SWindow.h"
++#include "SButton.h"
++#include "STextCtrl.h"
++#include "SEditBox.h"
++#include "SDialog.h"
++#include "SScreen.h"
++#include "SListBox.h"
++#include "SComboBox.h"
++#include "SAnimation.h"
+ #include "SMultiImage.h"
+ #include "SToolTipCtrl.h"
+ 
