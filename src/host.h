@@ -20,6 +20,9 @@ struct Event {
 bool init(const std::string& title, bool headless, int scale);
 void shutdown();
 bool poll(Event& ev);
+// Runs on the main thread while the Windows programs run on their own threads, carrying out their
+// window-system calls, until finished() is true.
+void serveMainThread(const std::function<bool()>& finished);
 void wait(int ms);
 uint64_t ticks();
 void setTimeScale(double s);  // headless testing: run the clock faster

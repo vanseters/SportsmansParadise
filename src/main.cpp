@@ -1,5 +1,6 @@
 // Sportsman's Paradise - native runtime entry point: runs the original Windows 3.1 programs.
 #include <SDL.h>
+#include <thread>
 
 #include <cstdio>
 #include <cstring>
@@ -349,18 +350,22 @@ int main(int argc, char** argv) {
         (void)quitAt;
     };
     emu.onTaskExit = userTaskExit;
-    emu.cpu->run();
     {
-        // the first program has ended; wait for the others
-        std::string fault = emu.cpu->fault;
-        bool quitBefore = emu.quit;
-        emu.finishTask();
-        std::unique_lock<std::mutex> lk(emu.taskMx);
-        emu.taskCv.wait(lk, [&] { return emu.current == nullptr; });
-        lk.unlock();
+        // The programs run on threads of their own (the first one too); this thread looks after the
+        // window, which macOS only allows from the main thread.
+        std::string fault;
+        std::thread first([&] {
+            emu.cpu->run();
+            fault = emu.cpu->fault;
+            emu.finishTask();
+        });
+        host::serveMainThread([&] {
+            std::lock_guard<std::mutex> lk(emu.taskMx);
+            return emu.current == nullptr;
+        });
+        first.join();
         for (auto& t : emu.tasks) if (t->thread.joinable()) t->thread.join();
         if (!fault.empty()) emu.cpu->fault = fault;
-        (void)quitBefore;
     }
     if (!emu.cpu->fault.empty() && !emu.quit) {
         logf("emulation stopped: %s", emu.cpu->fault.c_str());

@@ -3,6 +3,8 @@
 
 #include <algorithm>
 #include <atomic>
+#include <condition_variable>
+#include <functional>
 #include <chrono>
 #include <cstring>
 #include <deque>
@@ -26,6 +28,59 @@ static bool g_userResized = false;
 
 bool isHeadless() { return g_headless; }
 
+// The window system may only be used from the main thread (macOS requires it), but each Windows
+// program runs on a thread of its own. Calls from other threads are handed to the main thread,
+// which waits for them in serveMainThread().
+static std::thread::id g_mainThread = std::this_thread::get_id();
+static std::mutex g_callMx;
+static std::condition_variable g_callCv;
+static const std::function<void()>* g_call = nullptr;
+static bool g_callDone = false;
+static std::atomic<bool> g_serving{false};
+
+static void onMain(const std::function<void()>& fn) {
+    if (std::this_thread::get_id() == g_mainThread || !g_serving) { fn(); return; }
+    std::unique_lock<std::mutex> lk(g_callMx);
+    g_callCv.wait(lk, [] { return g_call == nullptr; });
+    g_call = &fn;
+    g_callDone = false;
+    g_callCv.notify_all();
+    g_callCv.wait(lk, [] { return g_callDone; });
+    g_call = nullptr;
+    g_callCv.notify_all();
+}
+
+void serveMainThread(const std::function<bool()>& finished) {
+    g_mainThread = std::this_thread::get_id();
+    g_serving = true;
+    std::unique_lock<std::mutex> lk(g_callMx);
+    while (!finished()) {
+        if (g_call && !g_callDone) {
+            const std::function<void()>* f = g_call;
+            lk.unlock();
+            (*f)();
+            lk.lock();
+            g_callDone = true;
+            g_callCv.notify_all();
+            continue;
+        }
+        if (!g_callCv.wait_for(lk, std::chrono::milliseconds(10), [] { return g_call && !g_callDone; })) {
+            lk.unlock();
+            if (!g_headless) SDL_PumpEvents();  // keep the window responsive while the programs compute
+            lk.lock();
+        }
+    }
+    g_serving = false;
+}
+
+void setTitle(const std::string& t);
+void setIcon(const uint32_t* argb, int w, int h);
+void shutdown();
+bool poll(Event& ev);
+void wait(int ms);
+void present(const uint32_t* rgba, int w, int h, int cx, int cy, int cw, int ch);
+void errorBox(const std::string& title, const std::string& msg);
+
 static double g_timeScale = 1.0;
 void setTimeScale(double s) { g_timeScale = s; }
 uint64_t ticks() {
@@ -33,6 +88,7 @@ uint64_t ticks() {
 }
 
 bool init(const std::string& title, bool headless, int scale) {
+    g_mainThread = std::this_thread::get_id();
     g_headless = headless;
     if (headless) {
         SDL_Init(0);
@@ -65,15 +121,15 @@ bool init(const std::string& title, bool headless, int scale) {
     return true;
 }
 
-void setTitle(const std::string& t) { if (g_win) SDL_SetWindowTitle(g_win, t.c_str()); }
+static void setTitleImpl(const std::string& t) { if (g_win) SDL_SetWindowTitle(g_win, t.c_str()); }
 
-void setIcon(const uint32_t* argb, int w, int h) {
+static void setIconImpl(const uint32_t* argb, int w, int h) {
     if (!g_win) return;
     SDL_Surface* s = SDL_CreateRGBSurfaceWithFormatFrom((void*)argb, w, h, 32, w * 4, SDL_PIXELFORMAT_ARGB8888);
     if (s) { SDL_SetWindowIcon(g_win, s); SDL_FreeSurface(s); }
 }
 
-void shutdown() {
+static void shutdownImpl() {
     audioClose();
     if (g_tex) SDL_DestroyTexture(g_tex);
     if (g_ren) SDL_DestroyRenderer(g_ren);
@@ -134,7 +190,7 @@ static void toLogical(int wx, int wy, int& x, int& y) {
     y = std::max(0, std::min(g_cropH - 1, wy)) + g_cropY;
 }
 
-bool poll(Event& ev) {
+static bool pollImpl(Event& ev) {
     if (!g_injected.empty()) {
         ev = g_injected.front();
         g_injected.pop_front();
@@ -210,13 +266,13 @@ bool poll(Event& ev) {
 
 void inject(const Event& ev) { g_injected.push_back(ev); }
 
-void wait(int ms) {
+static void waitImpl(int ms) {
     if (ms <= 0) return;
     if (g_headless) { std::this_thread::sleep_for(std::chrono::milliseconds(std::min(ms, 2))); return; }
     SDL_WaitEventTimeout(nullptr, ms);
 }
 
-void present(const uint32_t* rgba, int w, int h, int cx, int cy, int cw, int ch) {
+static void presentImpl(const uint32_t* rgba, int w, int h, int cx, int cy, int cw, int ch) {
     if (g_headless || !g_tex) return;
     if (cw != g_cropW || ch != g_cropH) {
         SDL_RenderSetLogicalSize(g_ren, cw, ch);
@@ -240,7 +296,7 @@ void present(const uint32_t* rgba, int w, int h, int cx, int cy, int cw, int ch)
     (void)h;
 }
 
-void errorBox(const std::string& title, const std::string& msg) {
+static void errorBoxImpl(const std::string& title, const std::string& msg) {
     if (g_headless) { fprintf(stderr, "%s: %s\n", title.c_str(), msg.c_str()); return; }
     SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, title.c_str(), msg.c_str(), g_win);
 }
@@ -354,5 +410,19 @@ void audioReset() {
 uint64_t audioPlayedBytes() { return g_played; }
 
 void audioSetVolume(float l, float r) { g_volL = l; g_volR = r; }
+
+void setTitle(const std::string& t) { onMain([&] { setTitleImpl(t); }); }
+void setIcon(const uint32_t* argb, int w, int h) { onMain([&] { setIconImpl(argb, w, h); }); }
+void shutdown() { onMain([&] { shutdownImpl(); }); }
+bool poll(Event& ev) {
+    bool r = false;
+    onMain([&] { r = pollImpl(ev); });
+    return r;
+}
+void wait(int ms) { onMain([&] { waitImpl(ms); }); }
+void present(const uint32_t* rgba, int w, int h, int cx, int cy, int cw, int ch) {
+    onMain([&] { presentImpl(rgba, w, h, cx, cy, cw, ch); });
+}
+void errorBox(const std::string& title, const std::string& msg) { onMain([&] { errorBoxImpl(title, msg); }); }
 
 }  // namespace host
